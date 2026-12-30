@@ -3,310 +3,533 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>San Miguel wildfire ready plan</title>
+<title>San Miguel Wildfire Ready</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Source+Sans+3:wght@400;500;600&display=swap">
 <style>
-/* Sandstone, plum shadow and river teal, taken from the terrain render. Map colors stay the same in both themes. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1619);--ink:light-dark(#2a2026,#f4ece9);--soft:light-dark(#f6eee8,#272024);--mute:light-dark(#67575f,#c0b0b4);--line:light-dark(#dccfc8,#46393f);--river:light-dark(#08727a,#74d5da);--on:light-dark(#fff,#12282a);--plum:#33272f;--c0:#f3dfc8;--c1:#eda670;--c2:#d1532f;--c3:#76142d}
+/* Interface stays white, plum and river teal. Sandstone reds are kept for hazard data only. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#18141a);--ink:light-dark(#231c21,#f1eced);--soft:light-dark(#f5f3f1,#211c23);--mute:light-dark(#695e65,#b8acb2);--line:light-dark(#e2dcd9,#3b333a);--river:light-dark(#0a6872,#7fd3d8);--on:light-dark(#fff,#0f2427);--plum:#2c232a;--c0:#ecd3b0;--c1:#e79c63;--c2:#c94a28;--c3:#701228;--serif:"Source Serif 4",Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,4.2vw,48px);font-weight:700}h3{font-size:21px;font-weight:700}
-p{margin:0}a{color:var(--river)}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.012em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,54px)}h3{font-size:22px;line-height:1.2}
+p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}a{color:var(--river)}
 button,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--river);outline-offset:2px}
-.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
-.lead{font-size:19px;color:var(--mute);max-width:62ch;margin-top:14px}
-.small{font-size:14px;color:var(--mute)}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;border:0;background:var(--river);color:var(--on);font-weight:700;text-decoration:none;cursor:pointer}
-.sample{display:inline-block;font-size:14px;font-weight:600;padding:3px 10px;border-radius:4px;background:var(--c0);color:#4a2418}
-.note{display:none;margin:0 0 26px;padding:14px 18px;background:#ffe9a8;color:#33270a;border-radius:6px;font-size:16px;max-width:820px}
-.notes .note{display:block}.note b{font-weight:700}
+:focus-visible{outline:2px solid var(--river);outline-offset:3px}
+.band{padding:clamp(64px,9vw,132px) max(5vw,20px)}.in{max-width:1280px;margin:0 auto}
+.lead{font-size:20px;line-height:1.5;color:var(--mute);max-width:56ch;margin-top:18px}
+.small{font-size:15px;color:var(--mute);line-height:1.45}
+.ex{font-size:15px;color:var(--mute);display:flex;gap:8px;align-items:center}.ex::before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid var(--c2);flex:none}
+.link{background:none;border:0;color:var(--river);font-weight:600;cursor:pointer;padding:0;min-height:44px;text-align:left;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.tabs{display:flex;gap:4px 28px;flex-wrap:wrap}.tabs label{position:relative;cursor:pointer}.tabs input{position:absolute;opacity:0;inset:0}
+.tabs span{display:flex;align-items:center;min-height:46px;border-bottom:2px solid transparent;color:var(--mute);font-weight:500}.tabs label:hover span{color:var(--ink)}
+.tabs input:checked+span{color:var(--ink);border-color:var(--ink);font-weight:600}.tabs input:focus-visible+span{outline:2px solid var(--river);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;background:var(--bg)}.seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:flex;align-items:center;min-height:44px;padding:0 13px;border-radius:3px;font-weight:500;font-size:16px;white-space:nowrap}.seg input:checked+span{background:var(--ink);color:var(--bg)}.seg input:focus-visible+span{outline:2px solid var(--river);outline-offset:2px}
+.sel{min-height:46px;border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:0 12px;font-size:16px;max-width:100%}
+.fld{display:grid;gap:6px;border:0;margin:0;padding:0}.fld>span,.fld>label:first-child,.fld legend{font-size:15px;color:var(--mute);padding:0;margin-bottom:6px;display:block}
+.smp{display:inline-block;font:600 14px/1.3 "Source Sans 3",sans-serif;letter-spacing:0;color:light-dark(#8a2f14,#f0b08f);border:1px solid currentColor;border-radius:3px;padding:2px 8px;vertical-align:middle}
+.rate{display:inline-flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap}.rate::before{content:"";width:12px;height:12px;border-radius:2px;background:var(--c);box-shadow:0 0 0 1px light-dark(#0000,#ffffff80)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <style>
-.concept{background:var(--plum);color:#f7eeea;padding:9px max(5vw,16px);display:flex;gap:8px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:15px}
-.concept label{display:flex;gap:9px;align-items:center;font-weight:600;cursor:pointer;min-height:32px}
-.concept input{width:20px;height:20px;accent-color:#74d5da;margin:0}
-.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);min-height:60px}
-.nav>a{font:700 19px/1.1 "Source Serif 4",Georgia,serif;color:var(--ink);text-decoration:none;white-space:nowrap}
-.nav .sample{margin-left:-8px;flex:none}.nav div{display:flex;overflow-x:auto;margin-left:auto;scrollbar-width:none}
-.nav div a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 13px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
-.nav div a:hover{color:var(--river)}
-@media(max-width:640px){.nav .sample{font-size:13px;padding:2px 6px;margin:0}.nav{gap:8px}.nav>a{font-size:16px;white-space:normal;max-width:92px}.nav div a{padding:0 9px}}
-.hero{position:relative;background:#4a3a44;color:#fff;min-height:min(86vh,820px);display:flex;align-items:flex-end;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 0}
-.hero::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(#33272f00,#33272fe6 62%)}
-.hero .in{position:relative;z-index:1;width:100%;padding:0 0 clamp(28px,4vw,52px)}
-.hero h1{font-size:clamp(36px,5.6vw,68px);font-weight:700;max-width:15ch}
-.hero p{font-size:clamp(17px,1.7vw,21px);max-width:56ch;margin:14px 0 22px}
-.hero .go{display:flex;gap:12px;flex-wrap:wrap}.hero .btn{background:#fff;color:#33272f}.hero .btn+.btn{background:#08727a;color:#fff}
-.pad{padding:0 max(5vw,16px);width:100%}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:26px max(5vw,16px);background:var(--c2);color:#fff}
-.facts div{font-size:17px;line-height:1.3;max-width:26ch}.facts b{display:block;font:700 clamp(30px,3.6vw,46px)/1 "Source Serif 4",Georgia,serif;margin-bottom:6px}
-@media(max-width:720px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:#fff;color:#0a6872;padding:12px 18px;border-radius:4px;font-weight:600}.skip:focus{top:12px}
+.concept{background:var(--plum);color:#e9dfe3;padding:7px max(5vw,20px);display:flex;gap:4px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:15px;line-height:1.4}
+.concept label{display:flex;gap:9px;align-items:center;cursor:pointer;min-height:32px}.concept input{width:18px;height:18px;accent-color:#7fd3d8;margin:0}
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 max(5vw,20px);min-height:60px}
+.nav>a{font:600 19px/1.1 var(--serif);color:var(--ink);text-decoration:none}.nav>span{flex:none;font-size:14px;color:var(--mute);border:1px solid var(--line);border-radius:3px;padding:1px 8px}
+.nav div{display:flex;gap:26px;overflow-x:auto;margin-left:auto;scrollbar-width:none}.nav div a{flex:none;display:flex;align-items:center;height:60px;color:var(--mute);text-decoration:none;font-size:16px;font-weight:500;border-bottom:2px solid transparent;border-top:2px solid transparent}.nav div a:hover,.nav div a.on{color:var(--ink)}.nav div a.on{border-bottom-color:var(--ink)}
+@media(max-width:700px){.nav>a{font-size:16px;max-width:86px}.nav>span{display:none}.nav div{gap:16px;padding-right:26px;-webkit-mask-image:linear-gradient(90deg,#000 86%,#0000);mask-image:linear-gradient(90deg,#000 86%,#0000)}.nav div a{font-size:15px}}
+.hero{position:relative;background:#3d3038;color:#fff;min-height:min(88vh,860px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:57% 0}
+.hero::after{content:"";position:absolute;inset:34% 0 0;background:linear-gradient(#2c232a00,#2c232ad9 58%,#2c232a)}
+.hero>div{position:relative;z-index:1;padding:0 max(5vw,20px);width:100%}
+.hero h1{font-size:clamp(38px,5.6vw,78px);line-height:1.03;max-width:17ch;letter-spacing:-.02em}
+.hero p{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:50ch;margin-top:20px;color:#f0e7ea}
+.go{display:flex;gap:14px 26px;flex-wrap:wrap;align-items:center;margin:30px 0 clamp(36px,5vw,64px)}
+.go select{min-height:52px;min-width:250px;border:0;border-radius:4px;background:#fff;color:#231c21;padding:0 14px;font-size:17px;font-weight:500}.go a{color:#fff;font-weight:500;text-underline-offset:5px;text-decoration-thickness:1px;min-height:44px;display:flex;align-items:center}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 36px;border-top:1px solid #ffffff38;padding:22px 0 30px}
+.facts div{font-size:16px;line-height:1.35;color:#e4d9dd}.facts b{display:block;font:400 clamp(28px,3vw,40px)/1.1 var(--serif);color:#fff;margin-bottom:4px}
+@media(max-height:760px){.hero::after{inset:0;background:linear-gradient(#2c232a66,#2c232acc 45%,#2c232a)}.hero h1{font-size:clamp(36px,4.6vw,60px)}.go{margin:20px 0 28px}.facts{padding:14px 0 18px}}
+@media(max-width:760px){.hero{padding-top:150px;min-height:0}.hero::after{inset:0;background:linear-gradient(#2c232a00 60px,#2c232ab3 210px,#2c232af2 58%,#2c232a)}.facts{grid-template-columns:1fr 1fr;gap:18px 24px}}
 </style>
-<div class="concept"><span><b>Concept by Spheros Environmental.</b> Terrain and watershed boundaries are real. Ratings, projects, costs and dates are placeholders. Not an official site.</span>
-<label for="notes"><input type="checkbox" id="notes">Show RFP notes</label></div>
-<nav class="nav" aria-label="Main"><a href="#top">San Miguel Wildfire Ready</a><span class="sample">Concept</span><div><a href="#story">Story</a><a href="#map">Map</a><a href="#plan">Plan</a><a href="#progress">Progress</a><a href="#library">Library</a></div></nav>
-<header class="hero" id="top"><img src="hero.jpg" alt="Terrain of the San Miguel Watershed at dusk, looking upstream from the red rock canyons to the San Juan Mountains, with the river in blue" fetchpriority="high"><div class="pad"><div class="in">
-<h1>Ready for the rain that follows a fire</h1>
-<p>The San Miguel Watershed Wildfire Ready Action Plan shows where floods, debris and erosion could follow a wildfire, and what to do about them first.</p>
-<div class="go"><a class="btn" href="#map">Explore the map</a><a class="btn" href="#plan">See the plan</a></div></div></div></header>
-<div class="facts"><div><b>1,500</b>square miles in San Miguel and Montrose counties</div><div><b>49</b>basins mapped, from alpine headwaters to red rock canyons</div><div><b>4</b>post-fire hazards: flooding, debris flow, erosion and channel movement</div><div><b>15</b>sample projects, before and after a fire</div></div>
+<div class="concept"><span>Concept by Spheros Environmental. Terrain and boundaries are real. Ratings, projects, costs and dates are placeholders. Not an official site.</span></div>
+<nav class="nav" aria-label="Main"><a href="#top">San Miguel Wildfire Ready</a><span>Concept</span><div><a href="#story">Story</a><a href="#map">Map</a><a href="#plan">Projects</a><a href="#progress">Progress</a><a href="#library">Library</a></div></nav>
+<header class="hero" id="top"><img src="hero.jpg" alt="Terrain of the San Miguel Watershed at dusk, looking upstream from red rock canyons to the San Juan Mountains, with the river in blue" fetchpriority="high">
+<div><div class="in"><h1>Ready for the rain that follows a fire</h1><p>A Wildfire Ready Action Plan, or WRAP, shows where floods, debris and erosion could follow a wildfire in the San Miguel Watershed, and what to do about them first.</p>
+<div class="go"><select id="heroTown" aria-label="Find your town"><option value="">Find your town</option></select><a href="#map">Explore the whole watershed</a></div>
+<div class="facts"><div><b>1,500</b>square miles in San Miguel and Montrose counties</div><div><b>49</b>basins, from alpine headwaters to red rock canyons</div><div><b>2</b>plans: one for before a fire, one for the days and months after</div><div><b>15</b>sample projects, tracked from idea to finished</div></div></div></div></header>
+<main id="main" tabindex="-1">
 
 <style>
-.map{display:block;width:100%;height:100%;background:#eeeae6;touch-action:pan-y}
-.map .b{stroke:#fff;stroke-width:.8;vector-effect:non-scaling-stroke;fill:transparent;transition:fill .5s}
-.map .rate .b{fill-opacity:.8}
-.map .ws{fill:none;stroke:#33272f;stroke-width:2;vector-effect:non-scaling-stroke}
-.map .rv{fill:none;stroke:#1389a0;stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-linejoin:round}.map .rv.m{stroke-width:3.4}
-.map text{font:600 calc(14px*var(--k,1)) "Source Sans 3",sans-serif;fill:#2a2026;stroke:#fff;stroke-width:calc(3.5px*var(--k,1));paint-order:stroke;stroke-linejoin:round;pointer-events:none}
-.map .town{fill:#2a2026;r:calc(3px*var(--k,1))}
-.map .v{fill:#2a2026;stroke:#fff;stroke-width:1.2;vector-effect:non-scaling-stroke;transition:opacity .4s}
-.map .pin circle{fill:#08727a;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke;r:calc(12px*var(--k,1))}
-.map .pin{cursor:pointer}.map .pin text{fill:#fff;stroke:none;font-weight:700;text-anchor:middle}
-.map g{transition:opacity .5s}.map .off{opacity:0;pointer-events:none}
-.map .dim{opacity:.28}.map .sel{stroke:#2a2026!important;stroke-width:3.2!important}
-#story{position:relative;background:#eeeae6;color:#2a2026}
-#story .stick{position:sticky;top:60px;height:calc(100vh - 60px);overflow:hidden}
-#story .steps{position:relative;margin-top:calc(60px - 100vh);padding:0 max(5vw,16px);pointer-events:none}
-#story article{min-height:100vh;display:flex;align-items:center}
-#story article>div{pointer-events:auto;background:#fff;color:#2a2026;padding:28px 30px;width:min(400px,100%);border-radius:8px;box-shadow:0 10px 34px #33272f30}
-#story h2{font-size:clamp(27px,2.7vw,36px);margin-bottom:12px}#story .small{color:#67575f;margin-top:12px}
-#story .note{margin:14px 0 0;font-size:15px;padding:10px 14px}
-.key{display:flex;gap:4px;font-size:14px;margin-top:16px;line-height:1.25}.key span{flex:1}.key i{display:block;height:12px;margin-bottom:4px;border-radius:2px}
-#hyd{width:100%;height:150px;display:block;margin-top:14px;overflow:visible}#hyd text{font:600 14px "Source Sans 3",sans-serif;fill:#2a2026}
-@media(max-width:760px){#story article{align-items:flex-end;padding-bottom:18px}#story article>div{padding:20px 20px}}
+.map{display:block;width:100%;height:100%;background:#f1efec;touch-action:pan-y}
+.map .b{stroke:#fff;stroke-width:.7;vector-effect:non-scaling-stroke;fill:transparent;pointer-events:all;transition:fill .5s}.map .basins .b{fill-opacity:.78}
+.map.rib .b{stroke:#8a7d84;stroke-opacity:.35}
+.map .ck{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:stroke .5s,stroke-width .5s}
+.map .ws{fill:none;stroke:#2c232a;stroke-width:1.4;vector-effect:non-scaling-stroke;pointer-events:none}
+.map .rv{fill:none;stroke:#1b8496;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none}.map .rv.m{stroke-width:2.4}.map.rib .rv{stroke:#fff;stroke-width:.9;stroke-opacity:.85}.map.rib .rv.m{stroke-width:1.4}
+.map text{font:600 calc(14px*var(--k,1)) "Source Sans 3",sans-serif;fill:#231c21;stroke:#fbfaf9;stroke-width:calc(3.4px*var(--k,1));paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+.map .town{fill:#fff;stroke:#231c21;stroke-width:1.6;vector-effect:non-scaling-stroke;r:calc(3.2px*var(--k,1));pointer-events:none}
+.map .v{fill:#231c21;stroke:#fff;stroke-width:1.1;vector-effect:non-scaling-stroke;pointer-events:none}
+.map .pin{cursor:pointer}.map .pin circle{fill:#0a6872;stroke:#fff;stroke-width:1.6;vector-effect:non-scaling-stroke;r:calc(12px*var(--k,1));transition:fill .2s}.map .pin text{fill:#fff;stroke:none;text-anchor:middle}.map .pin.hot circle{r:calc(16px*var(--k,1))}
+.map .hot.b{fill:#0a6872;fill-opacity:.35}.map .rname{font-style:italic;font-weight:600;fill:#0a6872}.map .off{display:none}.map .dim{opacity:.25}.map .sel{stroke:#231c21!important;stroke-opacity:1!important;stroke-width:2.6!important}
+#story{position:relative;background:#f1efec;color:#231c21;height:calc(400vh + 100vh - 60px)}
+#story .stick{position:sticky;top:60px;height:calc(100vh - 60px);height:calc(100svh - 60px);overflow:hidden}
+#dots{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:grid}#dots button{width:36px;height:36px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}#dots button::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid #231c21;transition:background .3s,transform .3s}#dots button.on::before{background:#231c21;transform:scale(1.25)}#dots button:hover::before{background:#231c21}
+#story .steps{--far:62vh;position:absolute;inset:0;padding:16px max(5vw,20px);display:grid;align-items:center;pointer-events:none}
+#story article{grid-area:1/1;background:#fff;padding:34px 36px 32px;width:min(420px,100%);max-height:100%;overflow:auto;border-radius:4px;box-shadow:0 1px 2px #2c232a1f,0 18px 50px #2c232a24;opacity:0;transform:translateY(var(--far));transition:transform .8s cubic-bezier(.5,0,.2,1),opacity .5s}
+/* Cards wait below, rise into place, then leave upward. Scrolling back reverses it. */
+#story article.past{transform:translateY(calc(var(--far)*-1))}
+#story article.on{opacity:1;transform:none;pointer-events:auto;transition:transform .85s .06s cubic-bezier(.16,.8,.24,1),opacity .55s .14s}
+#story h2{font-size:clamp(28px,2.7vw,37px);line-height:1.12;margin-bottom:14px}#story .small,#story .ex{color:#695e65;margin-top:16px}
+.key{display:flex;flex-wrap:wrap;gap:3px;font-size:14px;margin-top:20px;line-height:1.3}.key span{flex:1}.key em{flex:0 0 100%;font-style:normal;font-weight:600;margin-bottom:5px}.key .one{display:flex;align-items:center;gap:10px;flex:1}.key .one i{width:44px;height:9px;border-radius:5px;margin:0;flex:none}.key i{display:block;height:6px;margin-bottom:6px}
+.syms{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:15px}.syms span{display:flex;gap:7px;align-items:center}.syms svg{width:15px;height:15px;fill:#231c21}
+.hyd{width:100%;height:150px;display:block;margin-top:18px;overflow:visible}.hyd text{font:500 14px "Source Sans 3",sans-serif;fill:#231c21}
+@media(max-width:760px){#story .steps{align-items:end}#story article{padding:20px 22px;max-height:72%}#dots{display:none}}
 </style>
 <section id="story" aria-label="The story">
-<div class="stick"><svg class="map" id="smap" role="img" aria-label="Map of the San Miguel Watershed that changes with each part of the story"></svg></div>
+<div class="stick"><svg class="map" id="smap" role="img" aria-label="Map of the San Miguel Watershed that changes with each part of the story"></svg>
 <div class="steps">
-<article data-s="0"><div><h2>One river, from alpine basins to red rock</h2><p>The San Miguel drains about 1,500 square miles. Rain that falls above Telluride passes Placerville and Naturita on its way to the Dolores River.</p><div class="note"><b>RFP Tasks 1 and 2.</b> Text comes from the vision and goals summary and the fact sheets. This story can be the whole site at launch, before any results exist.</div></div></article>
-<article data-s="1"><div><h2>A lot sits close to the water</h2><p>Water intakes, ditches, roads, power lines and homes line these creeks. The plan calls them values at risk, and each symbol marks one.</p><p class="small">Symbols are random placeholders, not real sites.</p><div class="note"><b>RFP Task 3.</b> Comes from the values at risk review and the GIS folder package.</div></div></article>
-<article data-s="2"><div><h2>After a fire, the same storm hits harder</h2><p>Burned ground sheds water that healthy soil would soak up. Runoff arrives sooner and peaks higher.</p><svg id="hyd" viewBox="0 0 340 150" role="img" aria-label="Illustration: stream flow after a fire rises faster and peaks higher than before a fire"><path d="M0 128H340" stroke="#b9a9a4"/><path d="M0 126C70 126 100 88 150 86S240 118 340 122" fill="none" stroke="#1389a0" stroke-width="4"/><path d="M0 126C40 126 58 18 88 16S140 104 200 116 300 124 340 124" fill="none" stroke="#d1532f" stroke-width="4"/><text x="104" y="24">After a fire</text><text x="212" y="92">Before a fire</text><text x="0" y="146">Storm begins</text><text x="340" y="146" text-anchor="end">Hours later</text></svg><div class="key" data-key></div><p class="small">Example flood ratings on the map. The chart is an illustration, not modeled flow.</p><div class="note"><b>RFP Task 4.</b> The real chart would come from the pre- and post-fire hydrologic model.</div></div></article>
-<article data-s="3"><div><h2>Steep basins can send debris downhill</h2><p>Loose rock, ash and burned trees can move together as a debris flow. The steep headwaters around Telluride and Ophir would be the most exposed.</p><div class="key" data-key></div><p class="small">Example ratings based on how steep each basin is. Not hazard modeling.</p><div class="note"><b>RFP Task 4.</b> Replaced by the debris flow and erosion results for each small basin (HUC-12).</div></div></article>
-<article data-s="4"><div><h2>Risk is where hazards meet people</h2><p>Laying the hazards over the values at risk shows which basins matter most. Look for dark basins with many symbols.</p><div class="key" data-key></div><p class="small">Example ratings and placeholder symbols.</p><div class="note"><b>RFP Task 5.</b> Comes from the susceptibility report and maps.</div></div></article>
-<article data-s="5"><div><h2>That tells us where to start</h2><p>Ten projects would reduce the danger before a fire. Five more steps would be ready for the days after one.</p><p style="margin-top:18px"><a class="btn" style="background:#08727a;color:#fff" href="#plan">See the plan</a></p><div class="note"><b>RFP Task 6.</b> A preview of the proposed projects. The full web map is in the next section.</div></div></article>
-</div></section>
+<article data-s="0" class="on"><h2>One river, from alpine basins to red rock</h2><p>The San Miguel drains about 1,500 square miles. Rain that falls above Telluride passes Placerville and Naturita on its way to the Dolores River.</p></article>
+<article data-s="1"><h2>A lot sits close to the water</h2><p>Water intakes, ditches, roads, power lines and homes line these creeks. The plan calls them values at risk.</p><div class="syms" id="syms"></div><p class="ex">Symbols are random placeholders, not real sites</p></article>
+<article data-s="2"><h2>After a fire, the same storm hits harder</h2><p>Burned ground sheds water that healthy soil would soak up. Runoff arrives sooner, peaks higher, and can carry ash and sediment into drinking water.</p><svg class="hyd" id="hyd" viewBox="0 0 340 150" role="img" aria-label="Illustration: stream flow after a fire rises faster and peaks higher than before a fire"><path d="M0 128H340" stroke="#d5ccc8"/><path d="M0 126C70 126 100 88 150 86S240 118 340 122" fill="none" stroke="#1b8496" stroke-width="2.5"/><path d="M0 126C40 126 58 18 88 16S140 104 200 116 300 124 340 124" fill="none" stroke="#c94a28" stroke-width="2.5"/><text x="106" y="24">After a fire</text><text x="212" y="92">Before a fire</text><text x="0" y="147">Storm begins</text><text x="340" y="147" text-anchor="end">Hours later</text></svg><div class="key" data-key></div><p class="ex">Example ratings and an illustrative chart</p></article>
+<article data-s="3"><h2>Steep basins can send debris downhill</h2><p>Loose rock, ash and burned trees can move together as a debris flow. Cornet Creek sent debris into Telluride in 1914 and 1969. After a fire, much smaller storms can set one off.</p><div class="key" data-key></div><p class="ex">Example ratings, based only on how steep each basin is</p></article>
+<article data-s="4"><h2>Risk is where hazards meet people</h2><p>This map combines the hazard ratings with how much sits in each basin. It points to where to act first.</p><div class="key" data-key></div><p class="ex">Example ratings, assuming the whole watershed burned</p></article>
+</div><div id="dots" role="group" aria-label="Parts of the story"></div></div></section>
 
 <style>
-.ex{display:grid;grid-template-columns:270px minmax(0,1fr) 300px;gap:24px;margin-top:30px;align-items:start}
-.ctl{display:grid;gap:20px}.ctl fieldset{border:0;padding:0;margin:0}.ctl legend,.ctl .lb{font-weight:700;padding:0;margin-bottom:7px;display:block}
-.ctl select{width:100%;min-height:46px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);padding:0 10px;font-size:16px}
-.seg{display:flex;flex-wrap:wrap;border:1px solid var(--mute);border-radius:6px;overflow:hidden}
-.seg label{flex:1 1 auto;position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0}
-.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 9px;font-weight:600;font-size:16px}
-.seg input:checked+span{background:var(--river);color:var(--on)}.seg input:focus-visible+span{outline:3px solid var(--ink);outline-offset:-4px}
-.col .seg{flex-direction:column}.col .seg span{justify-content:flex-start;padding:0 14px}
-.chk label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--river);margin:0}.chk svg{width:18px;height:18px;fill:var(--ink)}
-.mapbox{position:relative;height:620px;border-radius:8px;overflow:hidden;border:1px solid var(--line);color:#2a2026}
-.mapbox .b{cursor:pointer}.mapbox.zoomed .map{cursor:grab;touch-action:none}
-.zoom{position:absolute;top:12px;right:12px;display:grid;gap:4px}.zoom button{width:44px;height:44px;border:0;border-radius:6px;background:#fff;color:#2a2026;font-size:22px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px #33272f40}
-.mapbox .key{position:absolute;left:12px;bottom:12px;width:min(330px,calc(100% - 24px));background:#fff;padding:12px 12px 9px;border-radius:6px;margin:0;box-shadow:0 2px 8px #33272f40}
-.side h3{margin-bottom:4px}.side ol{list-style:none;margin:14px 0 0;padding:0}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:11px 0;cursor:pointer;min-height:44px;align-items:center}
-.row:hover b{color:var(--river)}.row b{font-weight:600;line-height:1.25}.row small{grid-column:1/-1;font-size:14px;color:var(--mute)}
-.tag{font-size:14px;font-weight:700;padding:2px 9px;border-radius:4px;white-space:nowrap;color:#2a2026}.tag[data-l="0"]{background:var(--c0)}.tag[data-l="1"]{background:var(--c1)}.tag[data-l="2"]{background:#b8431f;color:#fff}.tag[data-l="3"]{background:var(--c3);color:#fff}
-.hz{display:grid;gap:10px;margin:16px 0}.hz div{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.link{background:none;border:0;color:var(--river);font-weight:700;text-decoration:underline;cursor:pointer;padding:0;min-height:44px;text-align:left}
-.bar{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;margin-top:24px}.bar .seg{flex:none}
-.tbl{height:620px;overflow:auto;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:var(--soft);z-index:1}
-@media(max-width:1120px){.ex{grid-template-columns:250px minmax(0,1fr)}.side{grid-column:1/-1}}
-@media(max-width:820px){.ex{grid-template-columns:minmax(0,1fr)}.mapbox{height:500px}.col .seg{flex-direction:row}.col .seg label{flex:1 1 45%}.chk{display:grid;grid-template-columns:1fr 1fr}.chk legend{grid-column:1/-1}}
-@media(max-width:600px){.tbl thead{display:none}.tbl tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px}.tbl td::before{content:attr(data-l);color:var(--mute)}}
+#compare{background:var(--plum);color:#fff;height:calc(250vh - 60px)}#compare .lead,#compare .ex{color:#cfc2c8}
+#cstage{position:sticky;top:60px;height:calc(100vh - 60px);height:calc(100svh - 60px);padding:clamp(20px,3.6vh,44px) max(5vw,20px) clamp(14px,2.4vh,28px)}
+#cstage .in{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}#cstage h2{font-size:clamp(28px,3.6vw,46px)}#cstage .lead{font-size:18px;margin-top:8px;max-width:none}
+.cmp{position:relative;margin-top:clamp(14px,2.4vh,24px);border-radius:4px;overflow:hidden;color:#231c21;--x:96%}
+.cmp svg{position:absolute;inset:0}.cmp svg+svg{clip-path:inset(0 0 0 var(--x))}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#231c21;pointer-events:none}.cmp .bar::after{content:"\2039\00a0\203A";position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#231c21;color:#fff;display:grid;place-items:center;font:500 24px/1 "Source Sans 3",sans-serif;padding-bottom:3px;box-shadow:0 4px 18px #0004}
+.cmp input:focus-visible~.bar::after{outline:3px solid #7fd3d8}
+.cmp b{position:absolute;top:16px;background:#fff;padding:5px 12px;border-radius:3px;font-weight:600;font-size:16px;pointer-events:none}.cmp b:first-of-type{left:16px}.cmp b:last-of-type{right:16px}
+.cmp b{transition:opacity .25s}.cmp .key{position:absolute;left:16px;bottom:16px;width:min(300px,calc(100% - 32px));margin:0;background:#fff;padding:9px 13px 7px;border-radius:4px;pointer-events:none;box-shadow:0 1px 6px #2c232a33}.cmp .key em{margin-bottom:3px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:14px}.pick label{position:relative;cursor:pointer}.pick input{position:absolute;opacity:0;inset:0}
+.pick label>span{box-shadow:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-items:center;height:100%;padding:14px 0 12px;border-top:3px solid #ffffff2e;color:#cfc2c8;line-height:1.35;transition:border-color .2s,color .2s}
+.pick b{grid-row:1/3;font:400 clamp(38px,4.6vw,60px)/1 var(--serif)}.pick strong{font-weight:600;font-size:18px}.pick small{font-size:15px}.pick strong::after{content:"Show on map";margin-left:12px;font-size:15px;font-weight:500;color:#7fd3d8;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.pick label:hover>span{border-color:#ffffff80}.pick input:checked+span{border-color:#fff;color:#fff}.pick input:checked+span strong::after{content:"Showing";color:#cfc2c8;text-decoration:none}.pick input:focus-visible+span{outline:2px solid #7fd3d8;outline-offset:4px}
+@media(max-width:700px){.cmp .key{left:0;bottom:0;width:100%;border-radius:0;padding:7px 12px 4px;box-shadow:none;font-size:13px}.cmp .key em{display:none}.cmp .key i{height:5px;margin-bottom:3px}.cmp b{font-size:14px;padding:4px 9px;top:10px}.cmp b:first-of-type{left:10px}.cmp b:last-of-type{right:10px}#cstage .lead{font-size:16px;line-height:1.4}.pick{gap:0 16px}.pick label>span{grid-template-columns:minmax(0,1fr);align-content:start}.pick b{grid-row:auto}.pick strong::after{display:block;margin:0}.pick small{font-size:14px}}
+@media(prefers-reduced-motion:reduce),(max-height:560px){#compare{height:auto}#cstage{position:static;height:auto}#cstage .in{display:block}.cmp{height:460px}}
 </style>
-<section class="band" id="map"><div class="in">
-<div class="note"><b>RFP Tasks 4, 5 and 6.</b> One map replaces the dozens in a typical StoryMap. It would show the GIS layers the project already has to deliver, so nothing is mapped twice. The numbered projects are the RFP's required web map of proposed mitigation. The hazard filters go beyond what the RFP asks for. Real flood and channel results would show as zones along the creeks, not whole basins.</div>
-<h2>Explore the hazards near you</h2>
-<p class="lead">Pick an area, a hazard and a storm. Select a basin to see its ratings, or a number to open that project.</p>
-<div class="bar"><span class="sample">Example ratings, not hazard modeling</span><div class="seg" role="radiogroup" aria-label="View as"><label><input type="radio" name="view" value="map" id="v-map" checked><span>Map</span></label><label><input type="radio" name="view" value="table" id="v-table"><span>Table</span></label></div><button class="link" id="copy">Copy data</button><span class="small" id="copied" role="status"></span></div>
-<div class="ex">
-<form class="ctl" onsubmit="return false">
-<div><label class="lb" for="area">Area</label><select id="area"><option value="">Whole watershed</option></select></div>
-<fieldset class="col"><legend>Hazard</legend><div class="seg" id="hz"></div></fieldset>
-<fieldset><legend>Storm size</legend><div class="seg" id="storm"></div><p class="small" id="stormtx" style="margin-top:7px"></p></fieldset>
-<fieldset><legend>Conditions</legend><div class="seg"><label><input type="radio" name="fire" value="0" id="f-0"><span>Before a fire</span></label><label><input type="radio" name="fire" value="1" id="f-1" checked><span>After a fire</span></label></div></fieldset>
-<fieldset class="chk" id="vars"><legend>Values at risk</legend></fieldset>
-<fieldset class="chk"><legend>Planned projects</legend><label for="x-proj"><input type="checkbox" id="x-proj" checked>Show on the map</label></fieldset>
-</form>
-<div><div class="mapbox" id="mbox"><svg class="map" id="emap" role="group" aria-label="Hazard map of 49 basins"></svg><div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">&minus;</button></div><div class="key" data-key></div></div><div class="tbl" id="tbox" hidden></div></div>
-<aside class="side" id="side" aria-live="polite"></aside>
+<section id="compare"><div id="cstage"><div class="in">
+<div><h2>One storm, before and after a fire</h2><p class="lead">The storm is the same on both sides. Only the ground has changed. Scroll to compare, or drag the line.</p></div>
+<div class="cmp" id="cmp"><svg class="map" id="ca" aria-hidden="true"></svg><svg class="map" id="cb" aria-hidden="true"></svg><input type="range" id="cx" min="0" max="100" value="96" aria-label="Move the dividing line"><div class="bar"></div><b id="lbl0">Flooding before a fire</b><b id="lbl1">Flooding after a fire</b><div class="key" data-key></div></div>
+<div class="pick" role="radiogroup" aria-label="Hazard to show"><label><input type="radio" name="ch" value="flood" id="c-flood" checked><span><b id="n-flood"></b><strong>Flooding</strong><small id="t-flood"></small></span></label><label><input type="radio" name="ch" value="debris" id="c-debris"><span><b id="n-debris"></b><strong>Debris flow</strong><small id="t-debris"></small></span></label></div>
+<p class="ex">Example ratings for a 25-year storm, assuming the whole watershed burned severely. A real fire would affect only part of it.</p>
 </div></div></section>
 
 <style>
+.tools{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:end;margin:22px 0 12px}#place{width:210px}.hint{margin-bottom:20px;font-size:16px;max-width:none}.dis{opacity:.42}.dis *{cursor:default!important}.sw{display:flex;gap:10px;align-items:center;min-height:46px;cursor:pointer}.sw input{width:20px;height:20px;accent-color:var(--river);margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.chips button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:none;font-weight:500;cursor:pointer;transition:background .2s,color .2s,border-color .2s}.chips button:hover{border-color:var(--ink)}.chips button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ask{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:9px;background:#0a6872;color:#fff;padding:9px 16px 9px 12px;border-radius:4px;font-weight:600;font-size:16px;line-height:1.3;box-shadow:0 2px 10px #2c232a40;pointer-events:none;transition:opacity .4s,transform .4s;max-width:calc(100% - 86px)}.ask svg{width:18px;height:18px;fill:#fff;flex:none}.ask.wait{opacity:0;transform:translateX(-115%)}.ask.fly{transition:opacity .3s,transform .75s cubic-bezier(.2,1.25,.35,1);animation:glow 1.1s .65s 3 ease-out}@keyframes glow{0%{box-shadow:0 0 0 0 #0a6872b3}100%{box-shadow:0 0 0 16px #0a687200}}.ask.gone{opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .4s;animation:none}
+.ring{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px;border-radius:50%;background:#fff;border:3px solid #0a6872;opacity:0;pointer-events:none;z-index:1}.ring.on{opacity:1}.ring::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #0a6872;animation:ping 1.3s ease-out infinite}@keyframes ping{to{transform:scale(3.4);opacity:0}}
+.tip{position:absolute;left:0;top:0;pointer-events:none;background:#231c21;color:#fff;padding:7px 12px;border-radius:4px;font-size:15px;line-height:1.35;opacity:0;transition:opacity .15s;max-width:230px;z-index:2}.tip b{display:block;font-weight:600}.tip.on{opacity:1}
+.map.pre .ck{opacity:0}#emap .b{transition:fill .5s,opacity .7s}#emap.pre .b{opacity:0}#emap .ck{transition:stroke .5s,stroke-width .5s,opacity .7s}#emap .town{pointer-events:auto;cursor:pointer}#emap .towns text{pointer-events:auto;cursor:pointer}#emap .towns text:hover{text-decoration:underline}
+.map .hv{stroke:#231c21!important;stroke-opacity:1!important;stroke-width:2!important}
+.play{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 4px 0 12px;background:none;border:0;color:var(--river);font-weight:600;cursor:pointer}.play::before{content:"";border-left:11px solid;border-block:7px solid transparent}.play.on::before{width:10px;height:13px;border:0;border-inline:3.5px solid}
+.hztabs{margin-top:26px;border-bottom:1px solid var(--line)}.hztabs span{margin-bottom:-1px}
+.ex2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+.mapbox{position:relative;height:clamp(420px,calc(100vh - 200px),660px);border-radius:4px;overflow:hidden;color:#231c21}.mapbox .b{cursor:pointer}.mapbox.zoomed .map{cursor:grab;touch-action:none}
+.zoom{position:absolute;top:14px;right:14px;display:grid;background:#fff;border-radius:4px;box-shadow:0 1px 6px #2c232a33}.zoom button{width:44px;height:44px;border:0;background:none;color:#231c21;font-size:21px;cursor:pointer}.zoom button+button{border-top:1px solid #e2dcd9}
+.mapbox .key{position:absolute;left:14px;bottom:14px;width:min(300px,calc(100% - 28px));background:#fff;padding:12px 14px 9px;border-radius:4px;margin:0;box-shadow:0 1px 6px #2c232a33}
+.side .big{font:400 60px/1 var(--serif);letter-spacing:-.02em}.side .big+p{font-size:18px;line-height:1.4;margin-top:8px}.side ol,.side ul{margin-top:20px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;cursor:pointer;min-height:44px;align-items:center;line-height:1.35}.row b{font-weight:600}.row:hover b{color:var(--river)}.side:focus,.side :focus:not(:focus-visible){outline:0}.row small{grid-column:1/-1;font-size:15px;color:var(--mute)}.row .rate{font-size:16px}
+.hz{margin:20px 0;border-bottom:1px solid var(--line)}.hz div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:9px 0}
+.foot{display:flex;gap:6px 28px;flex-wrap:wrap;align-items:center;margin-top:12px}.foot .ex{margin-right:auto}
+.tbl{height:660px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:11px 16px 11px 0;text-align:left;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:var(--bg);font-weight:500;color:var(--mute);z-index:1}
+#types{display:flex;flex-wrap:wrap;gap:0 22px;border:0;margin:0 0 18px;padding:0}#types[hidden]{display:none}#types label{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer}#types input{width:18px;height:18px;accent-color:var(--river);margin:0}#types svg{width:16px;height:16px;fill:var(--ink)}#types legend{float:left;margin-right:22px;line-height:44px;color:var(--mute)}
+@media(max-width:1000px){.ex2{grid-template-columns:minmax(0,1fr);gap:24px}.mapbox{height:460px}}@media(max-width:620px){.mapbox{height:370px}.mapbox .key{width:250px;padding:8px 10px 6px}.ask{font-size:15px;padding:7px 12px 7px 9px}}
+@media(max-width:600px){.tbl thead{display:none}.tbl tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px}.tbl td::before{content:attr(data-l);color:var(--mute)}.tools>*{width:100%}.tools .seg{display:flex}.tools .seg label{flex:1}.tools .seg span{justify-content:center;padding:0 6px}.tools .sel,.tools #place{width:100%}}
+</style>
+<section class="band" id="map"><div class="in">
+<h2>What it means where you live</h2><p class="lead">Pick a town, or select any part of the map, to see example hazard ratings and sample projects nearby.</p>
+<div class="chips" id="chips" role="group" aria-label="Towns"></div>
+<form onsubmit="return false" id="ctl">
+<div class="tabs hztabs" id="hz" role="radiogroup" aria-label="Hazard"></div>
+<div class="tools"><div class="fld"><label for="place">Part of the watershed</label><select class="sel" id="place"><option value="">Whole watershed</option></select></div>
+<div class="fld"><span id="stl">Storm size</span><div class="seg" id="storm" role="radiogroup" aria-labelledby="stl"></div></div><button type="button" class="play" id="play">Play storms</button>
+<div class="fld"><span id="cdl">Ground conditions</span><div class="seg" role="radiogroup" aria-labelledby="cdl" id="conds"><label><input type="radio" name="fire" value="0" id="f-0"><span>Before a fire</span></label><label><input type="radio" name="fire" value="1" id="f-1" checked><span>After a fire</span></label></div></div>
+<label class="sw" for="showv"><input type="checkbox" id="showv">Show values at risk</label></div>
+<p class="small hint" id="hint" aria-live="polite"></p>
+<fieldset id="types" hidden><legend>Include</legend></fieldset>
+</form>
+<div class="ex2"><div><div class="mapbox" id="mbox"><svg class="map" id="emap" role="group" aria-label="Hazard map of the watershed"></svg><div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">&minus;</button></div><div class="key" id="ekey"></div><div class="ask" id="ask"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l12 7.2-5.3 1.3L8 16z"/></svg><span>Click any area to see its hazards</span></div><i class="ring" id="ring" aria-hidden="true"></i><div class="tip" id="tip"></div></div><div class="tbl" id="tbox" hidden></div></div>
+<aside class="side" id="side" tabindex="-1" aria-live="polite"></aside></div>
+<div class="foot"><span class="ex">Example ratings from terrain steepness and river position, not hazard modeling</span><button class="link" id="tv" aria-pressed="false">View as table</button><button class="link" id="copy">Copy data</button><span class="small" id="copied" role="status"></span></div>
+</div></section>
+
+<style>
 #plan{background:var(--soft)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:18px;margin-top:28px}
-.card{background:var(--bg);border:0;border-radius:8px;overflow:hidden;padding:0;text-align:left;cursor:pointer;display:grid;grid-template-columns:112px minmax(0,1fr);align-items:stretch}
-.card:hover h3{color:var(--river)}
-.card>svg{width:112px;height:100%;min-height:170px;background:#eadfd8}.loc .w{fill:#d6c6bf}.loc .s{fill:#d1532f}.loc .r{fill:none;stroke:#1389a0;stroke-width:9}
-.card>div{padding:18px 18px 16px}.card h3{font-size:20px;margin-bottom:5px}.card dl{margin:12px 0 0;font-size:16px;line-height:1.35}.card dt{font-size:14px;color:var(--mute)}.card dd{margin:0 0 7px;font-weight:600}
-.step{font-weight:700;color:var(--river);font-size:16px;margin-bottom:4px}
-.flt{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:end;margin-top:26px}.flt .seg{background:var(--bg)}.flt select{min-height:46px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);padding:0 10px;font-size:16px;max-width:100%}
-dialog{border:0;border-radius:10px;padding:0;width:min(780px,calc(100vw - 24px));max-height:calc(100vh - 32px);background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#1b1619b8}
-.sheet header{background:var(--plum);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 190px;min-height:170px}.sheet header>div{padding:26px 28px}.sheet header h2{font-size:34px;margin:8px 0 6px}.sheet header svg{width:100%;height:100%;background:#4a3a44}.sheet header .w{fill:#7b6771}.sheet header .s{fill:#eda670}.sheet header .r{stroke:#74d5da}
-.sheet .bd{padding:26px 28px 30px;display:grid;gap:20px}.sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}.sheet dt{color:var(--mute);font-size:15px;margin-top:10px}.sheet dd{margin:0;font-weight:600}
-.sheet h3{margin-bottom:4px}
-@media(max-width:600px){.sheet header{grid-template-columns:1fr}.sheet header svg{height:120px;order:-1}.sheet .two{grid-template-columns:1fr}}
+.trk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 4px;margin-top:36px}.trk button{background:none;border:0;border-top:6px solid var(--c);padding:14px 8px 14px 0;text-align:left;cursor:pointer;color:var(--mute);font-size:17px;line-height:1.3;transition:color .2s,background .2s}.trk b{display:block;font:400 40px/1 var(--serif);color:var(--ink);margin-bottom:4px}.trk button:hover{color:var(--ink)}.trk.f button:not([aria-pressed=true]){opacity:.55}.trk button[aria-pressed=true]{color:var(--ink);font-weight:600}
+.stt{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--ink);margin-right:12px}.stt::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px light-dark(#0a6872,#7fd3d8)}
+.pmtag{position:absolute;left:14px;top:14px;z-index:1;background:#fff;color:#8a2f14}
+.map .pin.s0 circle{fill:#fff;stroke:#0a6872}.map .pin.s0 text{fill:#0a6872}.map .pin.s1 circle{fill:#8ccdd1}.map .pin.s1 text{fill:#231c21}.map .pin.s3 circle{fill:#2c232a}.map .pin.hot circle{stroke:#c94a28;stroke-width:3.5}
+.stp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:24px;font-size:15px;color:var(--mute)}.stp span{border-top:5px solid var(--line);padding-top:8px}.stp .at{border-color:light-dark(#0a6872,#7fd3d8)}.stp .now{color:var(--ink);font-weight:600}
+.pl{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;margin-top:36px;align-items:start}
+.pm{position:sticky;top:84px;height:min(680px,calc(100vh - 110px));border-radius:4px;overflow:hidden}
+.pf{display:flex;gap:14px 32px;flex-wrap:wrap;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line)}.pf .tabs span{margin-bottom:-1px}.pf .sel{margin-bottom:8px;border-color:transparent;background:transparent;font-weight:500}
+.pr{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:2px 14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 0;cursor:pointer;line-height:1.4;align-items:baseline}
+.pr i{font:500 18px/1 var(--serif);color:var(--river)}.pr b{font:500 21px/1.25 var(--serif)}.pr:hover b,.pr:focus-visible b{color:var(--river)}.pr em{font-style:normal;font-weight:500;white-space:nowrap}.pr small{grid-column:2/-1;font-size:16px;color:var(--mute)}.pr p{grid-column:2/-1;margin-top:8px;font-size:17px;line-height:1.5}
+.pr{padding:26px 0 28px 18px;margin-left:-18px;position:relative;transition:opacity .35s}.pr::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:3px;border-radius:2px;background:var(--river);transform:scaleY(0);transition:transform .35s}.pr.on::before{transform:none}#rows.tour .pr:not(.on):not(:hover):not(:focus-visible){opacity:.94}
+.when{padding:26px 0 4px;font-weight:600;color:var(--mute);font-size:16px}
+@media(max-width:900px){.pl{display:block}.pm{top:60px;height:250px;z-index:2;margin-bottom:18px;box-shadow:0 0 0 20px var(--soft)}}
+@media(max-width:560px){.trk button{font-size:15px}.trk b{font-size:32px}.pr{grid-template-columns:28px minmax(0,1fr)}.pr em{grid-column:2;order:3;white-space:normal}.pr p{order:4}}
+dialog{border:0;border-radius:6px;padding:0;width:min(820px,calc(100vw - 24px));max-height:calc(100vh - 32px);background:var(--bg);color:var(--ink);overflow:auto}dialog::backdrop{background:#18141ac9}
+.sheet{padding:clamp(24px,4vw,46px)}.sheet .top{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:32px;align-items:start}.sheet h2{font-size:clamp(30px,3.6vw,42px);margin:10px 0 8px}.loc{width:100%;height:auto}.loc .w{fill:light-dark(#e6e0dc,#3b333a)}.loc .s{fill:var(--c2)}.loc .r{fill:none;stroke:#1b8496;stroke-width:7}
+.sheet .lead{margin-top:22px;color:var(--ink);max-width:none}.sheet dl{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;margin-top:28px}.sheet dl div{border-top:1px solid var(--line);padding:12px 0}.sheet dt{color:var(--mute);font-size:15px}.sheet dd{font-weight:500;line-height:1.4}
+.sheet .bot{display:flex;gap:6px 28px;flex-wrap:wrap;margin-top:22px}.sheet .bot :last-child{margin-left:auto}
+@media(max-width:600px){.sheet .top,.sheet dl{grid-template-columns:minmax(0,1fr)}.sheet .top svg{max-width:180px}}
 </style>
 <section class="band" id="plan"><div class="in">
-<div class="note"><b>RFP Task 6.</b> Each card is one of the project data sheets (up to 15). Text is pulled from the Pre- and Post-Disaster Preparedness Plans, so the reports are written once and reused here. Every card carries the RFP's required cost, permits, timeline, stakeholders and lead agency.</div>
-<h2>What to do, before and after a fire</h2>
-<p class="lead">Two plans, one list. Open any project for its cost, timeline, permits and who leads it.</p>
-<div class="flt"><div class="seg" role="radiogroup" aria-label="Plan"><label><input type="radio" name="when" value="before" id="w-b" checked><span>Before a fire</span></label><label><input type="radio" name="when" value="after" id="w-a"><span>After a fire</span></label></div><div><label class="lb" for="prot" style="font-weight:700">Protects </label><select id="prot"><option value="">Everything</option></select></div><span class="sample">Sample projects and costs</span></div>
-<div class="cards" id="cards"></div>
+<h2>Where to act first</h2><p class="lead">Fifteen sample projects, from ideas to finished work. Once the plan is done, this page keeps tracking them.</p>
+<div class="trk" id="trk" role="group" aria-label="Filter by status"></div>
+<div class="pl"><div class="pm"><span class="smp pmtag">Sample projects</span><svg class="map" id="pmap" role="group" aria-label="Map of proposed projects"></svg></div>
+<div><div class="pf"><div class="tabs" role="radiogroup" aria-label="Plan"><label><input type="radio" name="when" value="before" id="w-b" checked><span>Before a fire</span></label><label><input type="radio" name="when" value="after" id="w-a"><span>After a fire</span></label></div><select class="sel" id="prot" aria-label="Filter by what it protects"><option value="">Protects anything</option></select></div>
+<div id="rows"></div><p class="ex" style="margin-top:20px">Sample projects, statuses, costs and leads. Funding depends on availability.</p></div></div>
 </div></section>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 
 <style>
-.gantt{margin-top:34px;display:grid;gap:9px}.g{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:center}.g>span{font-weight:600;line-height:1.2}.g>div{position:relative;height:30px;background:var(--soft);border-radius:4px}
-.g i{position:absolute;top:0;bottom:0;background:var(--c2);border-radius:4px}.g.all i{background:var(--c1)}
-.g.mk>div{background:none;border-top:2px solid var(--line);height:26px;margin-top:12px}.g.mk u{position:absolute;top:-10px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--river);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--river)}.g.mk.sq u{border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px var(--ink)}
-.ax>div{background:none;height:22px;font-size:14px;color:var(--mute)}.ax b{position:absolute;font-weight:600;white-space:nowrap}
-.meet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:40px}.meet ul{list-style:none;margin:10px 0 0;padding:0}.meet li{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:11px 0}.meet li span{color:var(--mute);text-align:right}
-@media(max-width:700px){.g{grid-template-columns:1fr;gap:3px}.meet{grid-template-columns:1fr}}
-#library{background:var(--plum);color:#f7eeea}#library .lead,#library .small{color:#d9c8cd}
-.lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:34px}.lib ul{list-style:none;padding:0;margin:12px 0 0}.lib li{border-top:1px solid #6a5560;padding:10px 0;line-height:1.35}
-.st{margin-top:44px}.st ul{columns:2;column-gap:32px;padding-left:20px;margin:12px 0 0}.st li{break-inside:avoid;margin-bottom:8px}
-@media(max-width:820px){.lib{grid-template-columns:1fr}.st ul{columns:1}}
-footer{background:#241b21;color:#d9c8cd;padding:34px max(5vw,16px);font-size:15px}footer .in{display:grid;gap:12px}footer b{color:#fff}
+.gantt{margin-top:48px;display:grid;gap:0}.g{display:grid;grid-template-columns:230px minmax(0,1fr) 178px;gap:24px;align-items:center;border-top:1px solid var(--line);min-height:48px;transition:background .2s}.g em{font-style:normal;font-size:16px;color:var(--mute);text-align:right;transition:color .2s}.g>div{position:relative;height:100%;min-height:26px}
+.g i{position:absolute;top:50%;height:8px;margin-top:-4px;background:light-dark(#2c232a,#e9dfe3);border-radius:4px}.g.all i{background:light-dark(#c4b8be,#5b4f57)}.g i{transform-origin:0 50%}.g i,.g u{transition:background .2s,transform .2s,box-shadow .2s}
+@media(hover:hover){.g:not(.ax):hover{background:linear-gradient(90deg,#0000,var(--soft) 3% 97%,#0000)}.g:not(.ax):hover em{color:var(--ink)}.g:hover i{background:var(--river)}}
+.g u.hot{transform:scale(1.5);box-shadow:0 0 0 4px var(--bg)}
+.g u{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--river)}.g.sq u{border-radius:2px;background:var(--c2)}
+.ax{min-height:34px;font-size:15px;color:var(--mute)}.ax b{position:absolute;top:8px;font-weight:400;white-space:nowrap}
+.meet{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);margin-top:56px}.meet h3{display:flex;align-items:center;gap:10px}.meet h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--river)}.meet div+div h3::before{border-radius:2px;background:var(--c2)}.meet ul{margin-top:16px}.meet li{transition:color .2s}.meet li.hot,.meet li.hot span{color:var(--river)}.meet li{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:11px 0}.meet li span{color:var(--mute);text-align:right}
+@media(max-width:700px){.g{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px 0}.g>div{grid-column:1/-1;grid-row:2}.ax>span,.ax>em{display:none}.meet{grid-template-columns:minmax(0,1fr)}}
+.take{margin-top:clamp(64px,8vw,110px)}.take h2{font-size:clamp(28px,3.4vw,42px)}.take>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,4vw,56px);margin:28px 0 24px}.take>div>div{border-top:4px solid var(--river);padding-top:18px}.take h3{margin-bottom:10px}@media(max-width:820px){.take>div{grid-template-columns:minmax(0,1fr)}}
+#library{background:var(--soft)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}.feat>button{font:inherit;text-align:left;border:0;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 42%;gap:16px;align-items:end;border-radius:4px;color:#fff;background:#0a6872;padding:30px 26px 28px 30px;min-height:250px}.feat>button+button{background:var(--plum)}.feat u{display:inline-block;margin-top:16px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1px}.feat>button:hover u{text-decoration-thickness:3px}
+.feat h3{font-size:clamp(26px,2.4vw,32px);line-height:1.12}.feat p{margin-top:12px;color:#ffffffd9;line-height:1.45}.feat>button>span{align-self:end}.feat strong{display:block;font:500 clamp(26px,2.4vw,32px)/1.12 var(--serif)}.feat small{display:block;margin-top:12px;font-size:17px;color:#ffffffd9;line-height:1.45}.feat svg{width:100%;height:auto;align-self:center}.feat .w{fill:#ffffff24}.feat .r{fill:none;stroke:#ffffff80;stroke-width:5}.feat circle{fill:#fff}
+.shelf{margin-top:20px;background:var(--bg);border-radius:4px;overflow:hidden}
+.ltabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}.ltabs label{position:relative;cursor:pointer}.ltabs input{position:absolute;opacity:0;inset:0}
+.ltabs span{display:block;height:100%;padding:20px 24px 18px;border-top:4px solid transparent;font:500 21px/1.2 var(--serif);color:var(--mute);transition:color .2s,background .2s,border-color .2s}.ltabs label+label span{border-left:1px solid var(--line)}
+.ltabs small{display:block;margin-top:5px;font:400 15px/1.3 "Source Sans 3",sans-serif;color:var(--mute)}.ltabs label:hover span{color:var(--ink)}.ltabs input:checked+span{color:var(--ink);border-top-color:var(--river);background:light-dark(#0a68720f,#7fd3d81a)}.ltabs input:focus-visible+span{outline:2px solid var(--river);outline-offset:-5px}
+.lbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:520px}#docs{padding:14px 0}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;width:100%;text-align:left;background:none;border:0;padding:14px 28px 14px 24px;line-height:1.4;align-items:baseline;cursor:pointer;position:relative;animation:rise .45s both}.dr::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;background:var(--river);transform:scaleY(0);transition:transform .3s}
+.dr b{font-weight:600;font-size:18px;transition:color .2s}.dr span{grid-column:1/-1;color:var(--mute)}.dr em{font-style:normal;font-size:15px;color:var(--mute)}.dr.on{background:var(--soft)}.dr.on::before{transform:none}.dr.on b{color:var(--river)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.prev{position:relative;overflow:hidden;background:#f1efec;color:#231c21}.prev>*{position:absolute;inset:0;transition:opacity .4s}.prev>.no{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}.prev img{width:100%;height:100%;object-fit:cover;object-position:62% 0}
+.prev .cap{inset:auto auto 16px 16px;background:#fff;padding:8px 14px;border-radius:4px;font-size:15px;line-height:1.35;box-shadow:0 1px 6px #2c232a33;max-width:calc(100% - 32px)}.prev .cap b{display:block;font-weight:600;font-size:16px}
+.map .pts,.map .pins{transition:opacity .4s}.map .hid{opacity:0;pointer-events:none}#lmap *{pointer-events:none}#lmap.ckv .ck{stroke:#0a6872!important;stroke-width:4px!important}#lmap.lines .b{stroke:#0a6872;stroke-opacity:.8;stroke-width:1.2}
+.paper{display:grid;place-items:center;padding:28px 28px 92px}.paper>div{background:#fff;width:min(350px,100%);padding:28px 28px 24px;box-shadow:0 1px 2px #2c232a22,0 16px 40px #2c232a26;transform:rotate(-1.2deg)}.paper h4{font:500 25px/1.15 var(--serif);margin:0 0 10px}.paper p{font-size:16px;line-height:1.45}.paper p+p{margin-top:12px}.paper.wide>div{width:min(440px,100%);aspect-ratio:16/9.4;background:#2c232a;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;transform:none;padding:24px}.paper.wide svg{width:100%}.paper.wide .w{fill:#ffffff26}.paper.wide .r{fill:none;stroke:#7fd3d8;stroke-width:7}.paper.wide .s{fill:#e79c63}
+.dates{display:grid;align-content:center;padding:28px 36px 92px}.dates div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;align-items:baseline;padding:15px 0;border-bottom:1px solid #d5ccc8}.dates b{font:400 25px/1.1 var(--serif)}.dates small{display:block;color:#695e65;font-size:15px}
+@media(max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}.ltabs{grid-template-columns:1fr 1fr}.ltabs span{padding:14px 16px;font-size:18px}.ltabs label:nth-child(3) span{border-left:0}.ltabs label:nth-child(n+3){border-top:1px solid var(--line)}.lbody{grid-template-columns:minmax(0,1fr);min-height:0}.prev{height:330px;order:-1}.dr{padding:13px 18px}.paper{padding:16px 16px 70px}.paper>div{padding:18px 20px;width:290px}.paper#lpaper p{display:none}.paper.wide>div{width:100%;padding:16px}.dates{padding:14px 20px 74px}.dates div{padding:8px 0;grid-template-columns:100px minmax(0,1fr)}.dates b{font-size:20px}}
+@media(max-width:620px){.feat>button{padding:24px 20px;min-height:0}}
+footer{background:var(--plum);color:#cfc2c8;padding:48px max(5vw,20px);font-size:15px}footer .in{display:grid;gap:14px}footer p{max-width:90ch}footer b{color:#fff;font-weight:600}
 </style>
 <section class="band" id="progress"><div class="in">
-<div class="note"><b>RFP Tasks 2 and 7.</b> This covers the "routine updates" the RFP asks for. During the project it shows what is happening now and when the next meeting is.</div>
-<h2>How the plan comes together</h2>
-<p class="lead">Seven tasks over 18 months, with the community and the Colorado Water Conservation Board (CWCB) weighing in along the way.</p>
-<p style="margin-top:16px"><span class="sample">Example dates, from a February 15, 2027 start</span></p>
-<div class="gantt" id="gantt"></div><div class="meet" id="meet"></div>
+<h2>How the plan comes together</h2><p class="lead">Seven tasks over 18 months, with a core group meeting every month. The Colorado Water Conservation Board (CWCB) reviews the work three times.</p>
+<div class="gantt" id="gantt"></div><p class="ex" style="margin-top:14px">Example dates, from a February 15, 2027 start. Reports go to CWCB at least three weeks before each review.</p><div class="meet" id="meet"></div>
+<div class="take"><h2>Take part</h2><div><div><h3>Come to a meeting</h3><p>Four larger meetings bring together ranchers, landowners, water users, fire districts and local governments. Two are in person and two are online.</p></div><div><h3>If you own land or use water</h3><p>Keep ditches and culverts clear, and tell the project team where water and debris cross your land. Local knowledge makes the maps better.</p></div><div><h3>If you live below a steep slope</h3><p>Know your way out, sign up for county emergency alerts, and ask about flood insurance early. It usually takes 30 days to start.</p></div></div><p class="ex">Contact details, sign-ups and county alert links would go here at launch</p></div>
 </div></section>
 <section class="band" id="library"><div class="in">
-<div class="note"><b>All tasks.</b> These are the RFP's own deliverables. Files are added as each one is approved.</div>
-<h2>Every report in one place</h2><p class="lead">Plans, maps, data and meeting notes, free to read and reuse. Files would link here once published.</p>
-<div class="lib" id="lib"></div><div class="st"><h3>Earlier studies this plan builds on</h3><ul id="st"></ul></div></div></section>
-<footer><div class="in"><p><b>In an emergency, call 911.</b> This site is for planning and does not send alerts.</p><p>Concept website by Spheros Environmental for a proposal. It is not a product of the San Miguel Watershed Coalition or CWCB. Hazard ratings are examples derived from terrain steepness. Values at risk, projects, costs, leads and dates are placeholders.</p><p>Watershed boundaries and rivers: U.S. Geological Survey. Terrain: AWS Terrain Tiles.</p></div></footer>
+<h2>Reports and maps in one place</h2><p class="lead">Start with the two plans. Below them, choose a group and point to any document to preview what it covers.</p><p class="ex" style="margin-top:16px">Files would open from here once published</p>
+<div class="feat" id="feat"></div><div class="shelf"><div class="ltabs" id="ltabs" role="radiogroup" aria-label="Document groups"></div><div class="lbody"><div id="docs"></div><div class="prev" id="prev" aria-hidden="true"><svg class="map" id="lmap"></svg><img src="hero.jpg" alt="" class="no" data-v="peaks" style="transform:scale(2.3);transform-origin:66% 6%"><img src="hero.jpg" alt="" class="no" data-v="canyons" style="transform:scale(1.7);transform-origin:52% 52%"><div class="paper no" data-v="sheet" id="lpaper"></div><div class="paper wide no" data-v="slide" id="lslide"></div><div class="paper no" data-v="notes"><div><h4>Core group meeting notes</h4><p><b>Decided</b><br>Start with the basins above towns and water intakes.</p><p><b>Next steps</b><br>Road crews share known problem culverts before the next meeting.</p></div></div><div class="dates no" data-v="dates" id="ldates"></div><div class="cap" id="lcap"></div></div></div></div></div></section>
+</main>
+<footer><div class="in"><p><b>In an emergency, call 911.</b> This site is for planning and does not send alerts.</p><p>Concept website by Spheros Environmental for a proposal. It is not a product of the San Miguel Watershed Coalition or CWCB. Hazard ratings are examples derived from terrain steepness and river position, and assume the whole watershed burned. Values at risk, projects, statuses, costs, leads and dates are placeholders.</p><p>Watershed boundaries and rivers: U.S. Geological Survey. Terrain: AWS Terrain Tiles. Cornet Creek history: Town of Telluride.</p></div></footer>
 
 <script src="geo.js"></script>
 <script src="plan.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const LV=['Low','Moderate','High','Very high'],COL=['#f3dfc8','#eda670','#d1532f','#76142d'];
-const HZ={all:'All hazards',flood:'Flooding',debris:'Debris flow',erosion:'Erosion',corridor:'Channel movement'};
+const LV=['Low','Moderate','High','Very high'],COL=['#ecd3b0','#e79c63','#c94a28','#701228'];
+const HZ={all:'All hazards',flood:'Flooding',debris:'Debris flow',erosion:'Erosion',corridor:'Channel movement'},RIB={flood:1,corridor:1};
 const VT={L:['Life safety','M-1.7-5h3.4v3.3H5v3.4H1.7V5h-3.4V1.7H-5v-3.4h3.3z'],W:['Water supply','M0-6C3-2 4.4 0 4.4 1.8a4.4 4.4 0 0 1-8.8 0C-4.4 0-3-2 0-6z'],T:['Roads and bridges','M-4.3-4.3h8.6v8.6h-8.6z'],U:['Utilities','M0-5.4 5.4 4.3H-5.4z'],P:['Homes and property','M0-5.6 5.4-.6V4.8H-5.4V-.6z']};
-const ST={2:.62,5:.74,10:.86,25:1,100:1.18},NB=GEO.basins.length,cl=(x,a,b)=>Math.min(b,Math.max(a,x));
-// Example ratings: steepness and river position scaled by storm size. The real site reads these from the hazard model results.
-const base=GEO.basins.map(b=>{const s=cl((b.slope-3)/17,0,1),r=/San Miguel River/.test(b.n)?1:0;return{flood:.24+.4*s+.24*r,debris:.06+.86*s,erosion:.16+.62*s+(b.slope>7&&b.slope<13?.1:0),corridor:.2+.3*r+.34*s}});
-const val=(i,h,st,fire)=>{if(h==='all'){const a=['flood','debris','erosion','corridor'].map(k=>val(i,k,st,fire)).sort((x,y)=>y-x);return(a[0]*2+a[1]+a[2])/4}return base[i][h]*(h==='corridor'?(ST[st]+1)/2:ST[st])*(fire?1:.42)};
-const lev=v=>v<.27?0:v<.46?1:v<.66?2:3;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const PB=PROJECTS.map(p=>GEO.basins.findIndex(b=>b.id===p.b));
+const ST={2:.62,5:.74,10:.86,25:1,100:1.18},WD={2:4,5:5.5,10:7,25:9,100:12},cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+// EXAMPLE ratings only: basin steepness and river position, scaled by storm size. The real site reads model results.
+// Before a fire, steep basins still flood and shed debris, so ratings drop but do not vanish.
+// After a fire, debris flows need little rain, so storm size matters far less (DB).
+const DB={2:.88,5:.93,10:.97,25:1,100:1.05},PRE={flood:.7,debris:.6,erosion:.42},CORR='#7a5a8c';
+const base=GEO.basins.map(b=>{const s=cl((b.slope-3)/17,0,1),r=/San Miguel River/.test(b.n)?1:0;return{flood:.24+.4*s+.24*r,debris:.06+.86*s,erosion:.16+.62*s+(b.slope>7&&b.slope<13?.1:0)}});
+const nAll=GEO.basins.map((b,i)=>GEO.pts.filter(p=>p[3]===i).length);
+const val=(i,h,st,fire)=>{
+  if(h==='risk')return val(i,'all',st,fire)*(.55+.6*Math.min(1,nAll[i]/9)); // hazard, weighted by how much sits in the basin
+  if(h==='all'){const a=['flood','debris','erosion'].filter(k=>k!=='flood'||GEO.creeks[i]).map(k=>val(i,k,st,fire)).sort((x,y)=>y-x);return(a[0]*2+a[1]+(a[2]??a[1]))/4}
+  if(h==='corridor')return 0; // a mapped zone, not a rating
+  return base[i][h]*(h==='debris'&&fire?DB:ST)[st]*(fire?1:PRE[h]);
+};
+const lev=v=>v<.27?0:v<.46?1:v<.66?2:3,rate=l=>`<span class="rate" style="--c:${COL[l]}">${LV[l]}</span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),plural=(n,w)=>n+' '+w+(n===1?'':'s'),cap=s=>s[0].toUpperCase()+s.slice(1);
+const PB=PROJECTS.map(p=>GEO.basins.findIndex(b=>b.id===p.b)),prots=p=>[...p.p].map(k=>VT[k][0].toLowerCase()).join(', ');
+const unit=h=>RIB[h]?'creek section':'basin',has=(i,h)=>!RIB[h]||!!GEO.creeks[i];
+const EX='<span class="smp">Example</span>',and=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l[l.length-1];
+const townsIn=i=>Object.keys(GEO.townBasin).filter(n=>GEO.townBasin[n]===i);
+// One phrase for any place and hazard: a rating, a mapped zone, or not mapped
+const say=(i,h,st,fire)=>!has(i,h)?'not mapped':h==='corridor'?'inside the sample zone':LV[lev(val(i,h,st,fire))].toLowerCase();
+const cell=(i,h,st,fire)=>!has(i,h)?'<span style="color:var(--mute)">Not mapped</span>':h==='corridor'?`<span class="rate" style="--c:${CORR}">In sample zone</span>`:rate(lev(val(i,h,st,fire)));
 
-$$('[data-key]').forEach(k=>k.innerHTML=LV.map((l,i)=>`<span><i style="background:${COL[i]}"></i>${l}</span>`).join(''));
-
-function draw(svg,pins){
-  svg.innerHTML=`<image href="terrain.jpg" width="1000" height="762.5" preserveAspectRatio="none"/><g class="rate">${GEO.basins.map((b,i)=>`<path class="b" data-i="${i}" d="${b.d}"/>`).join('')}</g><g class="riv">${Object.entries(GEO.rivers).map(([n,d])=>`<path class="rv${n==='San Miguel River'?' m':''}" d="${d}"/>`).join('')}</g><path class="ws" d="${GEO.ws}"/><g class="pts">${GEO.pts.map(p=>`<g class="vv" data-t="${p[2]}" data-x="${p[0]}" data-y="${p[1]}"><path class="v" d="${VT[p[2]][1]}"/></g>`).join('')}</g><g class="towns">${Object.entries(GEO.towns).map(([n,[x,y]])=>`<circle class="town" cx="${x}" cy="${y}"/><text data-x="${x}" data-y="${y}" data-n="${n}">${n}</text>`).join('')}</g><g class="pins">${pins}</g>`;
+const KEY='<em>Example ratings</em>'+LV.map((l,i)=>`<span><i style="background:${COL[i]}"></i>${l}</span>`).join('');
+$$('[data-key]').forEach(k=>k.innerHTML=KEY);
+$('#syms').innerHTML=Object.values(VT).map(([n,d])=>`<span><svg viewBox="-7 -7 14 14" aria-hidden="true"><path d="${d}"/></svg>${n}</span>`).join('');
+const pinSvg=PROJECTS.map((p,i)=>{const b=GEO.basins[PB[i]],same=PROJECTS.slice(0,i).filter(q=>q.b===p.b&&q.when===p.when).length;return`<g class="pin s${p.s}" data-p="${i}" data-o="${same}" data-x="${b.c[0]}" data-y="${b.c[1]}"><circle/><text dy=".36em">${i+1}</text></g>`}).join('');
+function draw(svg,pts,pins){
+  svg.innerHTML=`<image href="terrain.jpg" width="1000" height="762.5" preserveAspectRatio="none"/><g class="basins">${GEO.basins.map((b,i)=>`<path class="b" data-i="${i}" d="${b.d}"/>`).join('')}</g><g>${GEO.creeks.map((d,i)=>`<path class="ck" data-c="${i}" d="${d}"/>`).join('')}</g><g class="riv">${Object.entries(GEO.rivers).map(([n,d])=>`<path class="rv${n==='San Miguel River'?' m':''}" d="${d}"/>`).join('')}</g><path class="ws" d="${GEO.ws}"/>${pts?`<g class="pts">${GEO.pts.map(p=>`<g class="vv" data-t="${p[2]}" data-b2="${p[3]}" data-x="${p[0]}" data-y="${p[1]}"><path class="v" d="${VT[p[2]][1]}"/></g>`).join('')}</g>`:''}<g class="towns">${Object.entries(GEO.towns).map(([n,[x,y]])=>`<circle class="town" cx="${x}" cy="${y}"/><text data-x="${x}" data-y="${y}" data-n="${n}">${n}</text>`).join('')}</g><text class="rname" transform="translate(499 308) rotate(38)">San Miguel River</text>${pins?`<g class="pins">${pinSvg}</g>`:''}`;
 }
 function view(svg,vb){
-  const w=svg.clientWidth||700,k=vb[2]/w;svg.setAttribute('viewBox',vb.join(' '));svg.style.setProperty('--k',k);
-  svg.querySelectorAll('.vv').forEach(e=>e.setAttribute('transform',`translate(${e.dataset.x} ${e.dataset.y}) scale(${k*(w<600?.8:1)})`));
-  svg.querySelectorAll('.pin').forEach(e=>e.setAttribute('transform',`translate(${+e.dataset.x+(+e.dataset.o)*22*k} ${e.dataset.y})`));
-  const small=k>1.05;
-  svg.querySelectorAll('.towns text').forEach(e=>{const n=e.dataset.n,left=/Ophir|Mountain Village|Nucla|Sawpit|Telluride/.test(n);e.style.display=small&&/Sawpit|Ophir|Redvale|Mountain/.test(n)?'none':'';e.setAttribute('text-anchor',left?'end':'start');e.setAttribute('x',+e.dataset.x+(n==='Telluride'?12:left?-8:8)*k);e.setAttribute('y',+e.dataset.y+(n==='Telluride'?-10:n==='Mountain Village'?14:n==='Sawpit'?16:5)*k)});
+  const w=svg.clientWidth||700,k=vb[2]/w;svg.setAttribute('viewBox',vb.map(v=>v.toFixed(2)).join(' '));svg.style.setProperty('--k',k);
+  svg.querySelectorAll('.vv').forEach(e=>e.setAttribute('transform',`translate(${e.dataset.x} ${e.dataset.y}) scale(${k*(w<600?.75:.92)})`));
+  svg.querySelectorAll('.pin').forEach(e=>e.setAttribute('transform',`translate(${+e.dataset.x+(+e.dataset.o)*24*k} ${e.dataset.y})`));
+  svg.querySelector('.rname').style.display=k>1.3||k<.68?'none':'';
+  svg.querySelectorAll('.towns text').forEach(e=>{const n=e.dataset.n,left=/Ophir|Mountain Village|Nucla|Sawpit|Telluride/.test(n);e.style.display=k>1.05&&/Sawpit|Ophir|Redvale|Mountain/.test(n)?'none':'';e.previousElementSibling.style.display=e.style.display;e.setAttribute('text-anchor',left?'end':'start');e.setAttribute('x',+e.dataset.x+(n==='Telluride'?12:left?-9:9)*k);e.setAttribute('y',+e.dataset.y+(n==='Telluride'?-11:n==='Mountain Village'?15:n==='Sawpit'?17:5)*k)});
 }
-// fit a box into the part of the panel that is free (left, top, right, bottom padding as shares)
-function fit(svg,[x0,y0,x1,y1],[l,t,r,b]=[.03,.03,.03,.03]){
-  const W=svg.clientWidth||700,H=svg.clientHeight||600,k=Math.max((x1-x0)/(W*(1-l-r)),(y1-y0)/(H*(1-t-b)));
-  const w=W*k,h=H*k;return[(x0+x1)/2-w*(l+(1-l-r)/2),(y0+y1)/2-h*(t+(1-t-b)/2),w,h];
+function fit(svg,[x0,y0,x1,y1],[l,t,r,b]=[.04,.04,.04,.04]){
+  const W=svg.clientWidth||700,H=svg.clientHeight||600,k=Math.max((x1-x0)/(W*(1-l-r)),(y1-y0)/(H*(1-t-b))),w=W*k,h=H*k;
+  return[(x0+x1)/2-w*(l+(1-l-r)/2),(y0+y1)/2-h*(t+(1-t-b)/2),w,h];
 }
-const pinSvg=PROJECTS.map((p,i)=>{const b=GEO.basins[PB[i]],same=PROJECTS.slice(0,i).filter(q=>q.b===p.b).length;return`<g class="pin" data-p="${i}" data-o="${same}" data-x="${b.c[0]}" data-y="${b.c[1]}"><circle/><text dy=".36em">${i+1}</text></g>`}).join('');
-const paint=(svg,h,st,fire,area)=>svg.querySelectorAll('.b').forEach((e,i)=>{e.style.fill=h?COL[lev(val(i,h,st,fire))]:'transparent';e.classList.toggle('dim',!!area&&GEO.basins[i].a!==area)});
+function paint(svg,h,st,fire,area){
+  const rib=!!RIB[h];svg.classList.toggle('rib',rib);
+  svg.querySelectorAll('.b').forEach((e,i)=>{e.style.fill=h&&!rib?COL[lev(val(i,h,st,fire))]:'transparent';e.classList.toggle('dim',!!area&&GEO.basins[i].a!==area)});
+  svg.querySelectorAll('.ck').forEach((e,i)=>{if(rib){const l=lev(val(i,h,st,fire)),c=h==='corridor';e.style.stroke=c?CORR:COL[l];e.style.strokeWidth=(c?12:WD[st]*(fire?1:.75)*(.8+.16*l))*(svg.clientWidth<600?.7:1)}else{e.style.stroke='transparent';e.style.strokeWidth=0}e.classList.toggle('dim',!!area&&GEO.basins[i].a!==area)});
+}
+const wn=GEO.ws.match(/-?[\d.]+/g).map(Number),wx=wn.filter((_,i)=>!(i%2)),wy=wn.filter((_,i)=>i%2),ALL=[Math.min(...wx),Math.min(...wy),Math.max(...wx),Math.max(...wy)];
 
 /* story */
-const sm=$('#smap'),ALL=[214,92,922,678];draw(sm,pinSvg);let step=0;
-const show=(svg,o)=>{for(const k in o)svg.querySelector('.'+k).classList.toggle('off',!o[k])};
-const HEAD=[640,440,930,700];
-function story(s){
-  step=s;const wide=sm.clientWidth>760,pad=wide?[.05+Math.min(430,sm.clientWidth*.4)/sm.clientWidth,.05,.04,.05]:[.03,.03,.03,.47];
-  view(sm,fit(sm,s===3?HEAD:ALL,pad));
-  show(sm,{pts:s===1||s===4,pins:s===5,towns:1,riv:1});
-  paint(sm,s===2?'flood':s===3?'debris':s===4?'all':'',25,1);
+const sm=$('#smap'),HEAD=[640,440,930,700];draw(sm,1,0);let step=0;
+const arts=$$('#story article'),sec=$('#story'),stage=$('#story .stick'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+$('#dots').innerHTML=arts.map((a,i)=>`<button aria-label="${esc(a.querySelector('h2').textContent)}" data-go="${i}"></button>`).join('');
+// Glide the map between views. A new move starts from wherever the last one had reached.
+let glide=0,vb=null;
+function moveTo(to){
+  cancelAnimationFrame(glide);const from=vb;
+  if(!from||calm.matches){vb=to;return view(sm,to)}
+  if(from.every((v,i)=>Math.abs(v-to[i])<.5))return;
+  const t0=performance.now(),run=t=>{const p=cl((t-t0)/750,0,1),q=p<.5?4*p**3:1-((-2*p+2)**3)/2;vb=from.map((v,i)=>v+(to[i]-v)*q);view(sm,vb);if(p<1)glide=requestAnimationFrame(run)};
+  glide=requestAnimationFrame(run);
 }
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)story(+e.target.dataset.s)}),{rootMargin:'-49% 0px -49% 0px'});
-$$('#story article').forEach(a=>io.observe(a));
+function story(s,snap){
+  step=s;const W=sm.clientWidth,pad=W>760?[.05+Math.min(450,W*.4)/W,.06,.06,.06]:[.03,.03,.03,.47],to=fit(sm,s===3?HEAD:ALL,pad);
+  if(snap)vb=null;moveTo(to);sm.querySelector('.pts').classList.toggle('off',!(s===1||s===4));
+  paint(sm,['','','flood','debris','risk'][s],25,1);
+  arts.forEach((a,i)=>{a.classList.toggle('on',i===s);a.classList.toggle('past',i<s)});$$('#dots button').forEach((d,i)=>{d.classList.toggle('on',i===s);d.setAttribute('aria-current',i===s)});
+}
+// The stage stays pinned while a tall track scrolls past. Each part gets the same share of it, first and last included.
+const travel=()=>sec.offsetHeight-stage.offsetHeight,top0=()=>sec.getBoundingClientRect().top+scrollY-60;
+let tick=0;
+const marks=$$('#top,section');
+function onScroll(){tick=0;sweep();tour();const at=marks.filter(m=>m.getBoundingClientRect().top<innerHeight*.45).pop(),h='#'+(at?at.id==='compare'?'story':at.id:'top');$$('.nav div a').forEach(a=>a.classList.toggle('on',a.hash===h));const x=cl((scrollY-top0())/travel(),0,1)*arts.length;if(x>step+1.03||x<step-.03){const n=cl(Math.floor(x),0,arts.length-1);if(n!==step)story(n)}}
+addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(onScroll)},{passive:true});
+$('#dots').onclick=e=>{const b=e.target.closest('[data-go]');if(b)scrollTo({top:top0()+travel()*(+b.dataset.go+.5)/arts.length,behavior:calm.matches?'auto':'smooth'})};
+
+/* before and after */
+const ca=$('#ca'),cb=$('#cb');draw(ca);draw(cb);
+const cm=$('#cmp'),cs=$('#compare'),cst=$('#cstage');let mine=false,mineY=0,pass=0,xNow=96,xGoal=96,xId=0;
+const setX=v=>{xNow=v;cm.style.setProperty('--x',v+'%');$('#cx').value=v;$('#lbl0').style.opacity=v<22?0:1;$('#lbl1').style.opacity=v>78?0:1};
+// The line eases toward its goal, so taking over from a drag never jumps
+const chase=()=>{xNow+=(xGoal-xNow)*.3;setX(xNow);xId=Math.abs(xGoal-xNow)>.2?requestAnimationFrame(chase):0},goX=v=>{xGoal=v;if(!xId)xId=requestAnimationFrame(chase)};
+const nHigh=(h,f)=>GEO.basins.filter((b,i)=>has(i,h)&&lev(val(i,h,25,f))>1).length;
+['flood','debris'].forEach(h=>{$('#n-'+h).textContent=nHigh(h,1);$('#t-'+h).textContent=`${unit(h)}s rated high or very high after a fire, up from ${nHigh(h,0)} before`});
+// Highlights the result being shown: once on arriving at the section, and again whenever it swaps
+let greeted=false;
+function flash(){greeted=true;const t=$(pass?'#c-debris':'#c-flood').nextElementSibling;pulse(t,'backgroundColor','#7fd3d840');pulse(t,'borderTopColor','#7fd3d8');pulse(t.querySelector('b'),'color','#7fd3d8')}
+// Pass 0: flooding, the line sweeps left and uncovers "after" on the right. Pass 1: debris flow, it sweeps back and uncovers "after" on the left.
+function setPass(n){
+  const swap=n!==pass,h=n?'debris':'flood',H=n?'Debris flow':'Flooding';pass=n;paint(ca,h,25,n);paint(cb,h,25,1-n);
+  $('#lbl0').textContent=`${H} ${n?'after':'before'} a fire`;$('#lbl1').textContent=`${H} ${n?'before':'after'} a fire`;$(n?'#c-debris':'#c-flood').checked=true;
+  if(swap){flash();[0,1].forEach(k=>pulse($('#lbl'+k),'backgroundColor','#7fd3d8'))}
+}
+function compare(){const pad=ca.clientWidth>700?[.04,.05,.04,.05]:[.03,.12,.03,.2];[ca,cb].forEach(s=>view(s,fit(s,ALL,pad)));setPass(pass)}
+const track=()=>cs.offsetHeight-cst.offsetHeight,ease=p=>p*p*(3-2*p);
+// Scrolling moves the line while the map is pinned. A drag holds it until the next real scroll.
+function sweep(){
+  const r=cs.getBoundingClientRect(),t=track();
+  if(r.bottom<0||r.top>innerHeight)mine=greeted=false;
+  if(mine&&Math.abs(scrollY-mineY)>70)mine=false;
+  if(!mine&&t>=10){
+    const p=cl((60-r.top)/t,0,1),n=p>=.49?1:0;if(n!==pass)setPass(n);
+    goX(n?4+92*ease(cl((p-.56)/.38,0,1)):96-92*ease(cl((p-.05)/.39,0,1)));
+  }
+  const q=$('.pick').getBoundingClientRect();if(!greeted&&q.top>60&&q.bottom<innerHeight)flash();
+}
+$('#cx').oninput=e=>{mine=true;mineY=scrollY;cancelAnimationFrame(xId);xId=0;setX(+e.target.value)};
+$$('[name=ch]').forEach(b=>b.onclick=()=>{const n=b.value==='debris'?1:0,t=track();mine=false;if(t<10){setPass(n);setX(50);return}scrollTo({top:cs.getBoundingClientRect().top+scrollY-60+t*(n?.97:.47),behavior:calm.matches?'auto':'smooth'})});
+if(track()<10)setX(50);
+
+// Brief teal highlight for a change the viewer didn't click on directly. Teal, because gold would read as a hazard rating.
+function pulse(el,prop,color,ms=1300){if(!el||calm.matches||!el.animate)return;const end=getComputedStyle(el)[prop];el.animate([{[prop]:color},{[prop]:color,offset:.35},{[prop]:end}],{duration:ms,easing:'ease-out'})}
+
+// Reusable map glide: go() animates from the current view, set() jumps
+const glider=svg=>{let id=0,cur=null;return{set(v){cancelAnimationFrame(id);cur=v;view(svg,v)},go(to,ms=900){cancelAnimationFrame(id);if(!cur||calm.matches)return this.set(to);const from=cur,t0=performance.now(),run=t=>{const p=cl((t-t0)/ms,0,1),q=p<.5?4*p**3:1-((-2*p+2)**3)/2;cur=from.map((v,i)=>v+(to[i]-v)*q);view(svg,cur);if(p<1)id=requestAnimationFrame(run)};id=requestAnimationFrame(run)}}};
 
 /* explorer */
-const em=$('#emap'),S={area:'',h:'all',st:25,fire:1,v:new Set('LWTUP'),sel:-1,z:1,pan:[0,0],proj:true};
-draw(em,pinSvg);
-$('#area').insertAdjacentHTML('beforeend',Object.entries(GEO.areas).map(([k,a])=>`<option value="${k}">${esc(a.n)}</option>`).join(''));
+const em=$('#emap'),S={area:'',town:'',h:'all',st:25,fire:1,v:new Set('LWTUP'),show:false,sel:-1,z:1,pan:[0,0]};draw(em,1,0);
+const tOpts=Object.keys(GEO.towns).sort().map(n=>`<option value="t:${n}">${n}</option>`).join('');
+$('#place').insertAdjacentHTML('beforeend',Object.entries(GEO.areas).map(([k,a])=>`<option value="a:${k}">${esc(a.n)}</option>`).join(''));
+$('#heroTown').insertAdjacentHTML('beforeend',tOpts);
+$('#chips').innerHTML='<button type="button" data-town="" aria-pressed="true">Whole watershed</button>'+['Telluride','Mountain Village','Ophir','Placerville','Norwood','Naturita','Nucla'].map(n=>`<button type="button" data-town="${n}" aria-pressed="false">${n}</button>`).join('');
 $('#hz').innerHTML=Object.entries(HZ).map(([k,n])=>`<label><input type="radio" name="hz" id="h-${k}" value="${k}"${k==='all'?' checked':''}><span>${n}</span></label>`).join('');
-$('#storm').innerHTML=Object.keys(ST).map(k=>`<label><input type="radio" name="st" id="s-${k}" value="${k}"${k==25?' checked':''}><span>${k}-yr</span></label>`).join('');
-$('#vars').insertAdjacentHTML('beforeend',Object.entries(VT).map(([k,[n,d]])=>`<label for="x-${k}"><input type="checkbox" id="x-${k}" value="${k}" checked><svg viewBox="-7 -7 14 14" aria-hidden="true"><path d="${d}"/></svg>${n}</label>`).join(''));
-const boxOf=a=>{if(!a)return ALL;const n=GEO.areas[a].d.match(/-?[\d.]+/g).map(Number),x=n.filter((_,i)=>!(i%2)),y=n.filter((_,i)=>i%2);return[Math.min(...x)-8,Math.min(...y)-8,Math.max(...x)+8,Math.max(...y)+8]};
+$('#storm').innerHTML=Object.keys(ST).map(k=>`<label title="About a 1 in ${k} chance in any year"><input type="radio" name="st" id="s-${k}" value="${k}"${k==25?' checked':''}><span>${k}-year</span></label>`).join('');
+$('#types').insertAdjacentHTML('beforeend',Object.entries(VT).map(([k,[n,d]])=>`<label for="x-${k}"><input type="checkbox" id="x-${k}" value="${k}" checked><svg viewBox="-7 -7 14 14" aria-hidden="true"><path d="${d}"/></svg>${n}</label>`).join(''));
+const boxOf=()=>{if(S.town){const[x,y]=GEO.towns[S.town];return[x-85,y-70,x+85,y+70]}if(!S.area)return ALL;const n=GEO.areas[S.area].d.match(/-?[\d.]+/g).map(Number),x=n.filter((_,i)=>!(i%2)),y=n.filter((_,i)=>i%2);return[Math.min(...x)-8,Math.min(...y)-8,Math.max(...x)+8,Math.max(...y)+8]};
 const nVar=i=>GEO.pts.filter(p=>p[3]===i&&S.v.has(p[2]));
-const plural=(n,w)=>n+' '+w+(n===1?'':'s');
-function setView(){
-  const f=fit(em,boxOf(S.area),[.03,.03,.03,.13]),w=f[2]/S.z,h=f[3]/S.z;
-  const x=f[0]+(f[2]-w)/2+S.pan[0],y=f[1]+(f[3]-h)/2+S.pan[1];view(em,[x,y,w,h]);$('#mbox').classList.toggle('zoomed',S.z>1);
+const eg=glider(em);
+function setView(slow){
+  const f=fit(em,boxOf(),[.04,.04,.04,.1]),w=f[2]/S.z,h=f[3]/S.z;
+  eg[slow?'go':'set']([f[0]+(f[2]-w)/2+S.pan[0],f[1]+(f[3]-h)/2+S.pan[1],w,h],slow===true?1000:320);$('#mbox').classList.toggle('zoomed',S.z>1);
 }
-function list(){return GEO.basins.map((b,i)=>({b,i,v:val(i,S.h,S.st,S.fire),n:nVar(i).length})).filter(o=>!S.area||o.b.a===S.area).sort((x,y)=>lev(y.v)-lev(x.v)||y.n-x.n||y.v-x.v)}
+const list=()=>GEO.basins.map((b,i)=>({b,i,v:val(i,S.h,S.st,S.fire),n:nVar(i).length})).filter(o=>(!S.area||o.b.a===S.area)&&has(o.i,S.h)).sort((x,y)=>lev(y.v)-lev(x.v)||y.n-x.n||y.v-x.v);
+const cond=()=>`${S.st}-year storm, ${S.fire?'after':'before'} a fire`;
+let cnt=0,cntId=0,lastSide='';
+function count(to){cancelAnimationFrame(cntId);const el=$('#cnt'),from=cnt;if(!el||calm.matches){cnt=to;if(el)el.textContent=to;return}const t0=performance.now(),run=t=>{const p=cl((t-t0)/500,0,1);cnt=Math.round(from+(to-from)*p);el.textContent=cnt;if(p<1)cntId=requestAnimationFrame(run)};cntId=requestAnimationFrame(run)}
+const HINT={all:'Combines flooding, debris flow and erosion, weighted toward the highest.',flood:'Shown along mapped creeks. The plan itself would map flood zones on about 150 miles of creek.',debris:'After a fire, even small, common storms can set off a debris flow.',erosion:'Bare, burned slopes lose soil in heavy rain.',corridor:'Planners call this the fluvial hazard zone: where a creek could shift or widen. It is mapped once, and does not depend on storm size or fire.'};
 function render(){
-  paint(em,S.h,S.st,S.fire,S.area);
+  const zone=S.h==='corridor';paint(em,S.h,S.st,S.fire,S.area);
   em.querySelectorAll('.b').forEach((e,i)=>e.classList.toggle('sel',i===S.sel));
-  em.querySelectorAll('.vv').forEach((e,i)=>e.style.display=S.v.has(e.dataset.t)&&(!S.area||GEO.basins[GEO.pts[i][3]].a===S.area)?'':'none');
-  em.querySelectorAll('.pin').forEach((e,i)=>{const p=PROJECTS[i];e.style.display=S.proj&&[...p.p].some(k=>S.v.has(k))&&(!S.area||GEO.basins[PB[i]].a===S.area)?'':'none'});
-  $('#stormtx').textContent=S.st==2?'Has about a 1 in 2 chance of happening in any year.':`Has about a 1 in ${S.st} chance of happening in any year.`;
-  const L=list(),hi=L.filter(o=>lev(o.v)>1),side=$('#side');
+  em.querySelectorAll('.vv').forEach(e=>e.style.display=S.v.has(e.dataset.t)&&(+e.dataset.b2===S.sel||S.show&&(!S.area||GEO.basins[+e.dataset.b2].a===S.area))?'':'none');
+  $('#ekey').innerHTML=zone?`<em>Sample zone</em><span class="one"><i style="background:${CORR}"></i>Where a creek could move</span>`:KEY;
+  $('#hint').textContent=HINT[S.h]+(zone?'':` A ${S.st}-year storm has about a 1 in ${S.st} chance in any year.`+(S.fire?' Assumes the whole watershed burned severely.':''));
+  ['#storm','#conds'].forEach(q=>{$(q).parentNode.classList.toggle('dis',zone);$$(q+' input').forEach(e=>e.disabled=zone)});$('#play').disabled=zone;$('#play').classList.toggle('dis',zone);
+  const L=list(),hi=zone?L:L.filter(o=>lev(o.v)>1),side=$('#side');
   if(S.sel>=0){
-    const b=GEO.basins[S.sel],vs=nVar(S.sel),pr=PROJECTS.map((p,i)=>i).filter(i=>PB[i]===S.sel);
-    side.innerHTML=`<button class="link" id="back">Back to ranking</button><h3>${esc(b.n)}</h3><p class="small">${esc(GEO.areas[b.a].n)}, ${b.mi} square miles</p><div class="hz">${Object.keys(HZ).slice(1).map(h=>{const l=lev(val(S.sel,h,S.st,S.fire));return`<div><span>${HZ[h]}</span><span class="tag" data-l="${l}">${LV[l]}</span></div>`}).join('')}</div><p><b>Values at risk:</b> ${vs.length?Object.keys(VT).map(k=>[k,vs.filter(p=>p[2]===k).length]).filter(a=>a[1]).map(([k,n])=>`${VT[k][0].toLowerCase()} (${n})`).join(', '):'none of the selected types'}</p><h3 style="margin-top:20px">Planned here</h3>${pr.length?pr.map(i=>`<button class="row" data-p="${i}"><b>${esc(PROJECTS[i].t)}</b><small>${PROJECTS[i].when==='before'?'Before a fire':'After a fire'}, ${esc(PROJECTS[i].cost)}</small></button>`).join(''):'<p class="small" style="margin-top:6px">No project in this basin yet.</p>'}`;
-  }else side.innerHTML=`<h3>${hi.length} of ${plural(L.length,'basin')} rated high or very high</h3><p class="small">${HZ[S.h]}, ${S.st}-year storm, ${S.fire?'after':'before'} a fire. ${plural(hi.reduce((a,o)=>a+o.n,0),'value')} at risk in those basins.</p><ol>${L.slice(0,7).map(o=>`<li><button class="row" data-b="${o.i}"><b>${esc(o.b.n)}</b><span class="tag" data-l="${lev(o.v)}">${LV[lev(o.v)]}</span><small>${plural(o.n,'value')} at risk</small></button></li>`).join('')}</ol>`;
-  const cols=['Basin','Area','Rating','Values at risk'];
-  $('#tbox').innerHTML=`<table><thead><tr>${cols.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${L.map(o=>`<tr><td data-l="Basin"><button class="link" style="min-height:0" data-b="${o.i}">${esc(o.b.n)}</button></td><td data-l="Area">${esc(GEO.areas[o.b.a].n)}</td><td data-l="Rating"><span class="tag" data-l="${lev(o.v)}">${LV[lev(o.v)]}</span></td><td data-l="Values at risk">${o.n}</td></tr>`).join('')}</tbody></table>`;
+    const b=GEO.basins[S.sel],vs=nVar(S.sel),c=S.town?GEO.towns[S.town]:b.c,pr=PROJECTS.map((p,i)=>i).filter(i=>S.town?Math.hypot(GEO.basins[PB[i]].c[0]-c[0],GEO.basins[PB[i]].c[1]-c[1])<70:PB[i]===S.sel);
+    const R=['flood','debris','erosion'].filter(h=>has(S.sel,h)).map(h=>[h,lev(val(S.sel,h,S.st,S.fire))]),top=Math.max(...R.map(x=>x[1])),who=R.filter(x=>x[1]===top).map(x=>HZ[x[0]].toLowerCase()),inn=townsIn(S.sel).filter(n=>n!==S.town);
+    const line=who.length===R.length?`every hazard rated here is ${LV[top].toLowerCase()}`:`the highest rating here is ${LV[top].toLowerCase()}, for ${and(who)}`;
+    side.innerHTML=`${EX}<h3 tabindex="-1" style="font-size:30px;margin-top:10px">${S.town?'The basin around '+esc(S.town):esc(b.n)}</h3><p class="small" style="margin-top:6px">${S.town?esc(b.n)+', ':''}${plural(b.mi,'square mile')}${inn.length?`, ${S.town?'also ':''}includes ${and(inn)}`:''}</p><p style="margin-top:12px">In a ${cond()}, ${line}.</p><div class="hz">${Object.keys(HZ).slice(1).map(h=>`<div><span>${HZ[h]}</span>${cell(S.sel,h,S.st,S.fire)}</div>`).join('')}</div><p class="small">Ratings cover the whole basin, not one address.${vs.length?' Placeholder values at risk: '+Object.keys(VT).map(k=>[k,vs.filter(p=>p[2]===k).length]).filter(a=>a[1]).map(([k,n])=>`${VT[k][0].toLowerCase()} (${n})`).join(', ')+'.':''}</p><h3 style="margin-top:28px">Sample projects ${S.town?'nearby':'here'}</h3><ul style="margin-top:12px">${pr.length?pr.map(i=>`<li><button class="row" data-p="${i}"><b>${esc(PROJECTS[i].t)}</b><small>${STATUS[PROJECTS[i].s]}, ${PROJECTS[i].when==='before'?'before a fire':'after a fire'}</small></button></li>`).join(''):`<li class="small">None ${S.town?'close by':'in this basin'} yet.</li>`}</ul><button class="link" id="back">Back to the whole watershed</button>`;
+  }else side.innerHTML=`${zone?'<span class="smp">Sample zone</span>':EX}<p class="sr">${zone?L.length:hi.length+' of '+L.length}</p><p class="big" aria-hidden="true" style="margin-top:10px"><span id="cnt">${cnt}</span>${zone?'':' of '+L.length}</p><p>${zone?'creek sections drawn in the sample zone, where a channel could shift or widen.':`${unit(S.h)}s rated high or very high in a ${cond()}.`}</p><ol>${L.slice(0,6).map(o=>`<li><button class="row" data-b="${o.i}"><b>${esc(o.b.n)}</b>${zone?`<span class="small">${plural(o.n,'value')} at risk</span>`:rate(lev(o.v))}${townsIn(o.i).length?`<small>Includes ${and(townsIn(o.i))}</small>`:''}</button></li>`).join('')}</ol>`;
+  if(S.sel>=0){$('#ask').classList.add('gone');demoStop()}
+  const key=S.sel>=0?'b'+S.sel+S.town:'n'+S.h+hi.length+'/'+L.length;if(lastSide&&key!==lastSide)pulse(side.querySelector(S.sel>=0?'h3':'.big'),'color','#0a8f9c');lastSide=key;
+  count(hi.length);$$('#chips button').forEach(c=>{const on=c.dataset.town===S.town&&(!!S.town||S.sel<0&&!S.area);c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});
+  $('#tbox').innerHTML=`<table><thead><tr>${[cap(unit(S.h)),'Area',zone?'Zone':'Example rating','Values at risk'].map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${L.map(o=>`<tr><td data-l="Name"><button class="link" style="min-height:0" data-b="${o.i}">${esc(o.b.n)}</button></td><td data-l="Area">${esc(GEO.areas[o.b.a].n)}</td><td data-l="Rating">${cell(o.i,S.h,S.st,S.fire)}</td><td data-l="Values at risk">${o.n}</td></tr>`).join('')}</tbody></table>`;
 }
-const pick=i=>{S.sel=i;render()};
-$('#area').onchange=e=>{S.area=e.target.value;S.sel=-1;S.z=1;S.pan=[0,0];setView();render()};
-$('.ctl').addEventListener('change',e=>{const t=e.target;if(t.name==='hz')S.h=t.value;else if(t.name==='st')S.st=+t.value;else if(t.name==='fire')S.fire=+t.value;else if(t.id==='x-proj')S.proj=t.checked;else if(t.type==='checkbox')t.checked?S.v.add(t.value):S.v.delete(t.value);else return;render()});
-$$('[name=view]').forEach(r=>r.onchange=()=>{const m=$('#v-map').checked;$('#mbox').hidden=!m;$('#tbox').hidden=m;$('#mbox').style.display=m?'':'none';if(m)setView()});
-$('#zi').onclick=()=>{S.z=Math.min(6,S.z*1.6);setView()};$('#zo').onclick=()=>{S.z=Math.max(1,S.z/1.6);if(S.z<1.05){S.z=1;S.pan=[0,0]}setView()};
+// On a phone the result sits under the map, so bring the map to the top and leave room for the result below it
+const showMap=()=>{const m=$('#mbox').getBoundingClientRect();if(!m.height)return;const small=innerWidth<=1000;if(small?Math.abs(m.top-68)>40:m.top+m.height*.6>innerHeight||m.top<60)scrollTo({top:scrollY+(small?m.top-68:$('#hz').getBoundingClientRect().top-76),behavior:calm.matches?'auto':'smooth'})};
+const focusSide=()=>($('#side h3')||$('#side')).focus({preventScroll:true});
+const reset=()=>{S.z=1;S.pan=[0,0]};
+function place(v){S.area=v[0]==='a'?v.slice(2):'';S.town=v[0]==='t'?v.slice(2):'';S.sel=S.town?GEO.townBasin[S.town]:-1;$('#place').value=v[0]==='a'?v:'';reset();setView(true);render()}
+const pick=i=>{S.town='';S.sel=i;render()};
+$('#place').onchange=e=>place(e.target.value);
+$('#heroTown').onchange=e=>{if(e.target.value){place(e.target.value);showMap();e.target.value=''}};
+$('#ctl').addEventListener('change',e=>{const t=e.target;if(t.name==='hz')S.h=t.value;else if(t.name==='st')S.st=+t.value;else if(t.name==='fire')S.fire=+t.value;else if(t.id==='showv'){S.show=t.checked;$('#types').hidden=!t.checked}else if(t.type==='checkbox')t.checked?S.v.add(t.value):S.v.delete(t.value);else return;render()});
+const table=on=>{$('#tbox').hidden=!on;$('#mbox').style.display=on?'none':'';$('#tv').textContent=on?'View as map':'View as table';$('#tv').setAttribute('aria-pressed',on);if(!on)setView()};
+$('#tv').onclick=()=>table($('#tbox').hidden);
+$('#zi').onclick=()=>{S.z=Math.min(6,S.z*1.6);setView(1)};$('#zo').onclick=()=>{S.z=Math.max(1,S.z/1.6);if(S.z<1.05)reset();setView(1)};
 let dg=null,moved=0;
 em.addEventListener('pointerdown',e=>{dg=[e.clientX,e.clientY,...S.pan];moved=0});
 addEventListener('pointermove',e=>{if(!dg||S.z<=1)return;const k=em.viewBox.baseVal.width/em.clientWidth,dx=e.clientX-dg[0],dy=e.clientY-dg[1];if(Math.abs(dx)+Math.abs(dy)>5)moved=1;if(moved){S.pan=[cl(dg[2]-dx*k,-400,400),cl(dg[3]-dy*k,-320,320)];setView()}});
 addEventListener('pointerup',()=>{dg=null});
-em.addEventListener('click',e=>{const b=e.target.closest('.b');if(b&&!moved)pick(+b.dataset.i)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-b]'),p=e.target.closest('button[data-p],.pin');if(b)pick(+b.dataset.b);else if(p)sheet(+p.dataset.p);else if(e.target.id==='back')pick(-1)});
-$('#copy').onclick=async()=>{const t=['Basin,Area,Square miles,Hazard,Storm,Condition,Rating (example),Values at risk (placeholder)',...list().map(o=>[o.b.n,GEO.areas[o.b.a].n,o.b.mi,HZ[S.h],S.st+'-year',S.fire?'After a fire':'Before a fire',LV[lev(o.v)],o.n].join(','))].join('\n');try{await navigator.clipboard.writeText(t);$('#copied').textContent='Copied. Paste into a spreadsheet.'}catch{$('#copied').textContent='Copy was blocked by the browser.'}};
-
-/* plan */
-const loc=i=>`<svg class="loc" viewBox="190 70 750 630" aria-hidden="true"><path class="w" d="${GEO.ws}"/><path class="r" d="${GEO.rivers['San Miguel River']}"/><path class="s" d="${GEO.basins[i].d}"/></svg>`;
-$('#prot').insertAdjacentHTML('beforeend',Object.entries(VT).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join(''));
-const prots=p=>[...p.p].map(k=>VT[k][0].toLowerCase()).join(', '),cap=s=>s[0].toUpperCase()+s.slice(1);
-function cards(){
-  const w=$('#w-b').checked?'before':'after',v=$('#prot').value,l=PROJECTS.map((p,i)=>[p,i]).filter(([p])=>p.when===w&&(!v||p.p.includes(v)));
-  $('#cards').innerHTML=l.map(([p,i])=>`<button class="card" data-p="${i}">${loc(PB[i])}<div>${p.step?`<div class="step">${p.step}</div>`:''}<h3>${i+1}. ${esc(p.t)}</h3><span class="small">${esc(GEO.basins[PB[i]].n)}</span><dl><dt>Protects</dt><dd>${cap(prots(p))}</dd><dt>Cost</dt><dd>${esc(p.cost)}</dd></dl></div></button>`).join('')||'<p>No projects match. Choose another value to protect.</p>';
+em.addEventListener('click',e=>{const w=e.target.closest('.towns text,.town');if(w&&!moved)return place('t:'+(w.dataset.n||w.nextElementSibling.dataset.n));const b=e.target.closest('.b');if(b&&!moved){pick(+b.dataset.i);if(innerWidth<=1000)showMap()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-b]'),p=e.target.closest('button[data-p],.pin');if(b){table(false);pick(+b.dataset.b);focusSide()}else if(p)sheet(+p.dataset.p);else if(e.target.id==='back'){place('');focusSide()}});
+$('#chips').onclick=e=>{const b=e.target.closest('[data-town]');if(!b)return;place(b.dataset.town?'t:'+b.dataset.town:'');if(b.dataset.town)showMap()};
+// Pointer: name and rating follow the cursor, and the list and map highlight each other
+const tip=$('#tip'),bs=[...em.querySelectorAll('.b')],hv=i=>bs.forEach((e,j)=>e.classList.toggle('hv',j===i));
+em.addEventListener('pointermove',e=>{const b=e.pointerType==='mouse'&&!moved&&e.target.closest('.b');if(!b){tip.classList.remove('on');return hv(-1)}
+  const i=+b.dataset.i,q=$('#mbox').getBoundingClientRect(),x=e.clientX-q.left,y=e.clientY-q.top;hv(i);
+  tip.innerHTML=`<b>${esc(GEO.basins[i].n)}</b>${HZ[S.h]}: ${say(i,S.h,S.st,S.fire)} <i>(example)</i>`;tip.classList.add('on');
+  tip.style.transform=`translate(${cl(x+16,6,q.width-tip.offsetWidth-6)}px,${y>q.height-90?y-tip.offsetHeight-12:y+18}px)`});
+em.addEventListener('pointerleave',()=>{tip.classList.remove('on');hv(-1)});
+$('#side').addEventListener('pointerover',e=>{const b=e.target.closest('[data-b]');hv(b?+b.dataset.b:-1)});$('#side').addEventListener('pointerleave',()=>hv(-1));
+// Shows that the map can be clicked: areas light up in turn until someone uses the map or controls
+if(matchMedia('(hover:none)').matches)$('#ask span').textContent='Tap any area to see its hazards';
+let demoId=0,demoed=false;const demoAt=[GEO.townBasin.Telluride,GEO.townBasin.Naturita,GEO.basins.findIndex(b=>b.id==='0203'),GEO.basins.findIndex(b=>b.id==='0603')];
+function label(i,x,y){const q=$('#mbox').getBoundingClientRect();tip.innerHTML=`<b>${esc(GEO.basins[i].n)}</b>${HZ[S.h]}: ${say(i,S.h,S.st,S.fire)} <i>(example)</i>`;tip.style.transform=`translate(${cl(x+16,6,q.width-tip.offsetWidth-6)}px,${y>q.height-90?y-tip.offsetHeight-12:y+18}px)`;tip.classList.add('on')}
+// Points areas out the way hovering does. It never selects one, so the panel stays on the whole watershed.
+function demoStop(){clearTimeout(demoId);if(!demoed)return;demoed=false;tip.classList.remove('on');$('#ring').classList.remove('on');hv(-1)}
+function demo(n=0){
+  if(n>=demoAt.length||S.sel>=0)return demoStop();
+  const i=demoAt[n],v=em.viewBox.baseVal,[cx,cy]=GEO.basins[i].c,x=(cx-v.x)/v.width*em.clientWidth,y=(cy-v.y)/v.height*em.clientHeight;
+  $('#ring').style.transform=`translate(${x}px,${y}px)`;$('#ring').classList.add('on');hv(i);label(i,x,y);demoId=setTimeout(()=>demo(n+1),2100);
 }
-$$('[name=when],#prot').forEach(e=>e.onchange=cards);
+if(!calm.matches){
+  $('#ask').classList.add('wait');
+  const near=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;near.disconnect();setTimeout(()=>{$('#ask').classList.add('fly');$('#ask').classList.remove('wait')},1500);demoed=true;demoId=setTimeout(demo,3400)},{threshold:.5});near.observe($('#mbox'));
+}
+['pointerenter','pointerdown'].forEach(t=>$('#mbox').addEventListener(t,demoStop));$('#ctl').addEventListener('pointerdown',demoStop);$('#side').addEventListener('pointerover',demoStop);
+// Play steps through the storm sizes, smallest to largest
+let playId=0;const stop=()=>{clearTimeout(playId);playId=0;$('#play').classList.remove('on');$('#play').textContent='Play storms'};
+$('#play').onclick=()=>{if(playId)return stop();const k=Object.keys(ST);let n=0;$('#play').classList.add('on');$('#play').textContent='Pause';const go=()=>{S.st=+k[n];$('#s-'+k[n]).checked=true;render();n++;playId=n<k.length?setTimeout(go,1100):0;if(!playId)setTimeout(()=>playId||stop(),900)};go()};
+$('#ctl').addEventListener('change',stop);
+// The first time the map comes into view, ratings fill in from the headwaters down to the river mouth
+if(!calm.matches&&'IntersectionObserver'in window&&$('#map').getBoundingClientRect().top>innerHeight){
+  em.classList.add('pre');const cks=[...em.querySelectorAll('.ck')],late=i=>((ALL[2]-GEO.basins[i].c[0])/(ALL[2]-ALL[0])*1300|0)+'ms';
+  const flow=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;flow.disconnect();[bs,cks].forEach(l=>l.forEach((e,i)=>e.style.transitionDelay=late(i)));em.classList.remove('pre');setTimeout(()=>[bs,cks].forEach(l=>l.forEach(e=>e.style.transitionDelay='')),2200)},{threshold:.35});flow.observe($('#mbox'));
+}
+$('#copy').onclick=async()=>{const t=['Name,Area,Square miles,Hazard,Storm,Condition,Rating (example),Values at risk (placeholder)',...list().map(o=>[o.b.n,GEO.areas[o.b.a].n,o.b.mi,HZ[S.h],S.st+'-year',S.fire?'After a fire':'Before a fire',say(o.i,S.h,S.st,S.fire),o.n].join(','))].join('\n');try{await navigator.clipboard.writeText(t);$('#copied').textContent='Copied. Paste into a spreadsheet.'}catch{$('#copied').textContent='Copy was blocked by the browser.'}};
+
+/* projects */
+const pm=$('#pmap');draw(pm,0,1);paint(pm,'',25,1);
+$('#prot').insertAdjacentHTML('beforeend',Object.entries(VT).map(([k,v])=>`<option value="${k}">Protects ${v[0].toLowerCase()}</option>`).join(''));
+const SC=['light-dark(#fff,#18141a)','#8ccdd1','#0a6872','light-dark(#2c232a,#d9c8cd)'],stt=n=>`<span class="stt" style="--c:${SC[n]}">${STATUS[n]}</span>`;let only=-1;
+const pool=()=>{const w=$('#w-b').checked?'before':'after',v=$('#prot').value;return PROJECTS.map((p,i)=>i).filter(i=>PROJECTS[i].when===w&&(!v||PROJECTS[i].p.includes(v)))},shown=()=>pool().filter(i=>only<0||PROJECTS[i].s===only);
+$('#trk').onclick=e=>{const b=e.target.closest('button');if(b){only=+b.dataset.s===only?-1:+b.dataset.s;const k=b.dataset.s;rows();$(`#trk [data-s="${k}"]`).focus({preventScroll:true})}};
+function rows(){
+  const l=shown(),all=pool();let s='';
+  $('#trk').classList.toggle('f',only>=0);$('#trk').innerHTML=STATUS.map((n,k)=>`<button type="button" data-s="${k}" aria-pressed="${k===only}" style="--c:${['light-dark(#c9d9da,#3e5557)','#8ccdd1','#0a6872','light-dark(#2c232a,#d9c8cd)'][k]}"><b>${all.filter(i=>PROJECTS[i].s===k).length}</b>${n}</button>`).join('');
+  $('#rows').innerHTML=l.map(i=>{const p=PROJECTS[i],h=p.step&&p.step!==s?`<div class="when">${s=p.step}</div>`:'';return h+`<button class="pr" data-p="${i}"><i>${i+1}</i><b>${esc(p.t)}</b><em>${esc(p.cost.replace(' to prepare',''))}</em><small>${stt(p.s)}Protects ${prots(p)}</small><p>${esc(p.what)}</p></button>`}).join('')||'<p style="padding:22px 0">No projects match. Choose another status or filter.</p>';
+  pm.querySelectorAll('.pin').forEach((e,i)=>e.style.display=l.includes(i)?'':'none');now=-2;tour();
+}
+const hot=i=>{pm.querySelectorAll('.pin').forEach((e,j)=>{e.classList.toggle('hot',j===i)});pm.querySelectorAll('.b').forEach((e,j)=>{const on=i>=0&&j===PB[i];e.classList.toggle('hot',on);e.style.fill=on?'':'transparent'})};
+// The map travels to whichever project is passing the reading line. Moving the mouse to a project or its number takes over.
+const pg=glider(pm);let now=-2;
+function visit(i){
+  if(i===now)return;now=i;hot(i);$$('#rows .pr').forEach(e=>e.classList.toggle('on',+e.dataset.p===i));$('#rows').classList.toggle('tour',i>=0);
+  const pad=[.05,.05,.06,.05];if(i<0)return pg.go(fit(pm,ALL,pad));
+  const[x,y]=GEO.basins[PB[i]].c;pg.go(fit(pm,[x-190,y-150,x+190,y+150],pad));
+}
+function tour(){
+  const l=$$('#rows .pr'),m=pm.parentNode.getBoundingClientRect(),stack=innerWidth<=900,line=stack?m.bottom+(innerHeight-m.bottom)*.38:innerHeight*.5,q=$('#plan').getBoundingClientRect();
+  if(q.top>innerHeight||q.bottom<0||!l.length)return;
+  const a=l.filter(e=>e.getBoundingClientRect().top<line).pop();visit(a?+a.dataset.p:-1);
+}
+$('#plan').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!(e.movementX||e.movementY))return;const p=e.target.closest('.pr,.pin');if(p)visit(+p.dataset.p)});
+$('#rows').addEventListener('focusin',e=>{const p=e.target.closest('.pr');if(p&&p.matches(':focus-visible'))visit(+p.dataset.p)});
+$$('[name=when],#prot').forEach(e=>e.onchange=rows);
+const loc=i=>`<svg class="loc" viewBox="200 85 735 605" aria-hidden="true"><path class="w" d="${GEO.ws}"/><path class="r" d="${GEO.rivers['San Miguel River']}"/><path class="s" d="${GEO.basins[i].d}"/></svg>`;
 function sheet(i){
-  const p=PROJECTS[i],b=GEO.basins[PB[i]],d=$('#dlg'),r=(k,v)=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
-  d.innerHTML=`<div class="sheet"><header><div><span class="sample">Sample project ${i+1} of ${PROJECTS.length}</span><h2 id="dt">${esc(p.t)}</h2><p>${esc(b.n)}</p></div>${loc(PB[i])}</header><div class="bd"><div><h3>What happens</h3><p>${esc(p.what)}</p></div><div><h3>Why here</h3><p>${esc(p.why)}</p></div><dl class="two" style="margin:0">${r('Plan',p.when==='before'?'Before a fire':'After a fire: '+p.step.toLowerCase())}${r('Hazard addressed',HZ[p.h])}${r('Protects',cap(prots(p)))}${r('Estimated cost',p.cost)}${r('Timeline',p.time)}${r('Permits',p.permit)}${r('Lead',p.lead)}${r('Working with',p.with)}${r('Possible funding',p.fund)}</dl><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="dmap">Show on the map</button><button class="link" id="dx">Close</button></div></div></div>`;
-  d.showModal();d.scrollTop=0;$('#dx').onclick=()=>d.close();
-  $('#dmap').onclick=()=>{d.close();S.area='';S.sel=PB[i];S.h=p.h;$('#h-'+p.h).checked=true;$('#area').value='';S.z=1;S.pan=[0,0];$('#v-map').checked=true;$('#v-map').onchange();setView();render();$('#map').scrollIntoView()};
+  const p=PROJECTS[i],b=GEO.basins[PB[i]],d=$('#dlg'),n=PROJECTS.length,r=(k,v)=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
+  d.innerHTML=`<div class="sheet"><div class="top"><div><p class="ex">Sample project ${i+1} of ${n}</p><h2 id="dt" tabindex="-1">${esc(p.t)}</h2><p class="small">${esc(b.n)}. ${p.when==='before'?'Do before a fire':'After a fire: '+p.step.toLowerCase()}.</p></div>${loc(PB[i])}</div><div class="stp" role="img" aria-label="Status: ${STATUS[p.s]}">${STATUS.map((n,k)=>`<span class="${k<=p.s?'at':''}${k===p.s?' now':''}">${n}</span>`).join('')}</div><p class="small" style="margin-top:10px">Sample status, updated ${p.u}</p><p class="lead">${esc(p.what)}</p><p style="margin-top:12px">${esc(p.why)}</p><dl>${r('Hazard addressed',HZ[p.h])}${r('Protects',cap(prots(p)))}${r('Estimated cost',p.cost)}${r('Timeline',p.time)}${r('Lead',p.lead)}${r('Working with',p.with)}${r('Permits',p.permit)}${r('Possible funding, if available',p.fund)}</dl><div class="bot"><button class="link" id="dp">Previous</button><button class="link" id="dn">Next</button><button class="link" id="dm">See hazards here</button><button class="link" id="dx">Close</button></div></div>`;
+  if(!d.open)d.showModal();d.scrollTop=0;$('#dt').focus({preventScroll:true});$('#dx').onclick=()=>d.close();$('#dp').onclick=()=>sheet((i+n-1)%n);$('#dn').onclick=()=>sheet((i+1)%n);
+  $('#dm').onclick=()=>{d.close();place('');S.sel=PB[i];S.h=p.h;$('#h-'+p.h).checked=true;table(false);render();$('#map').scrollIntoView()};
 }
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')e.target.close()});
 
 /* progress, library */
-const mo=m=>new Date(2027,1+m-1,15).toLocaleDateString('en-US',{month:'short',year:'numeric'}),pc=m=>(m/18*100)+'%';
-$('#gantt').innerHTML=TASKS.map(([n,a,b])=>`<div class="g${b-a>16?' all':''}"><span>${n}</span><div><i style="left:${pc(a-1)};width:${pc(b-a+1)}"></i></div></div>`).join('')+`<div class="g mk"><span>Stakeholder meetings</span><div>${MEETINGS.map(m=>`<u style="left:${pc(m[0]-.5)}"></u>`).join('')}</div></div><div class="g mk sq"><span>CWCB reviews</span><div>${REVIEWS.map(m=>`<u style="left:${pc(m[0]-.5)}"></u>`).join('')}</div></div><div class="g ax"><span></span><div><b style="left:0">Feb 2027</b><b style="left:50%;transform:translateX(-50%)">Nov 2027</b><b style="right:0">Aug 2028</b></div></div>`;
-$('#meet').innerHTML=`<div><h3>Stakeholder meetings</h3><ul>${MEETINGS.map(m=>`<li><b>${m[1]}</b><span>${mo(m[0])}, ${m[2]}</span></li>`).join('')}</ul></div><div><h3>CWCB reviews</h3><ul>${REVIEWS.map(m=>`<li><b>${m[1]}</b><span>${mo(m[0])}</span></li>`).join('')}</ul></div>`;
-$('#lib').innerHTML=DOCS.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-$('#st').innerHTML=STUDIES.map(x=>`<li>${esc(x)}</li>`).join('');
-$('#notes').onchange=e=>document.body.classList.toggle('notes',e.target.checked);
-if(location.hash==='#rfp-notes'){$('#notes').checked=true;document.body.classList.add('notes')}
-const ro=new ResizeObserver(()=>{story(step);setView()});ro.observe(sm);ro.observe($('#mbox'));
-story(0);setView();render();cards();
+// Dates are months after the start, so 11 means January 15, 2028
+const mo=p=>new Date(2027,1+Math.floor(p),15+Math.round(p%1*30)).toLocaleDateString('en-US',{month:'short',year:'numeric'}),pc=m=>(m/18*100)+'%';
+const span=(a,b)=>{const x=mo(a-1).split(' '),y=mo(b).split(' ');return x[1]===y[1]?`${x[0]} to ${y[0]} ${y[1]}`:`${x.join(' ')} to ${y.join(' ')}`};
+const dots=(l,k)=>`<div>${l.map((m,i)=>`<u data-m="${k}${i}" title="${esc(m[1])}, ${mo(m[0])}" style="left:${pc(m[0])}"></u>`).join('')}</div>`;
+$('#gantt').innerHTML=`<div class="g ax" style="border:0"><span></span><div><b style="left:0">Feb 2027</b><b style="left:50%;transform:translateX(-50%)">Nov 2027</b><b style="right:0">Aug 2028</b></div><em></em></div>`+TASKS.map(([n,a,b])=>`<div class="g${b-a>16?' all':''}"><span>${n}</span><div><i style="left:${pc(a-1)};width:${pc(b-a+1)}"></i></div><em>${/core/.test(n)?'Monthly meetings':b-a>16?'Throughout':span(a,b)}</em></div>`).join('')+`<div class="g"><span>Stakeholder meetings</span>${dots(MEETINGS,'s')}<em>${MEETINGS.length} meetings</em></div><div class="g sq"><span>CWCB reviews</span>${dots(REVIEWS,'c')}<em>${REVIEWS.length} reviews</em></div>`;
+$('#meet').innerHTML=`<div><h3>Stakeholder meetings</h3><ul>${MEETINGS.map((m,i)=>`<li data-m="s${i}">${m[1]}<span>${mo(m[0])}, ${m[2]}</span></li>`).join('')}</ul></div><div><h3>CWCB reviews</h3><ul>${REVIEWS.map((m,i)=>`<li data-m="c${i}">${m[1]}<span>${mo(m[0])}, ${m[2]}</span></li>`).join('')}</ul></div>`;
+// Bars draw in once, the first time the schedule is seen
+if(!calm.matches&&'IntersectionObserver'in window&&$('#gantt').getBoundingClientRect().top>innerHeight){const g=$('#gantt'),L=[...g.querySelectorAll('i,u')];L.forEach(e=>e.style.transform='scale(0,1)');const grow=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;grow.disconnect();L.forEach((e,i)=>{e.style.transition=`transform .7s ${i*70}ms cubic-bezier(.2,.7,.2,1)`;e.style.transform=''});setTimeout(()=>L.forEach(e=>e.style.transition=''),2200)},{threshold:.3});grow.observe(g)}
+// Pointing at a meeting highlights it in both the schedule and the list
+$('#progress').addEventListener('pointerover',e=>{const m=e.target.closest('[data-m]')?.dataset.m;$$('#progress [data-m]').forEach(x=>x.classList.toggle('hot',x.dataset.m===m))});
+$('#feat').innerHTML=PLANS.map(([t,d,w])=>`<button type="button" data-w="${w}"><span><strong>${t}</strong><small>${d}</small><u>See its sample projects</u></span><svg viewBox="195 80 745 615" aria-hidden="true"><path class="w" d="${GEO.ws}"/><path class="r" d="${GEO.rivers['San Miguel River']}"/>${PROJECTS.map((p,i)=>p.when===w?`<circle cx="${GEO.basins[PB[i]].c[0]}" cy="${GEO.basins[PB[i]].c[1]}" r="13"/>`:'').join('')}</svg></button>`).join('');
+$('#feat').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;$(b.dataset.w==='before'?'#w-b':'#w-a').checked=true;only=-1;rows();$('.pl').scrollIntoView()};
+// Library: one group at a time, with a preview that follows the document you point to
+const lm=$('#lmap'),lg=glider(lm);draw(lm,1,1);let grpN=0,docN=0;
+lm.querySelectorAll('.pin').forEach((e,i)=>e.style.display=PROJECTS[i].when==='before'?'':'none');
+$('#ltabs').innerHTML=DOCS.map(([h,l],i)=>`<label><input type="radio" name="lib" id="l-${i}" value="${i}"${i?'':' checked'}><span>${esc(h)}<small>${plural(l.length,i===3?'study':'document').replace('studys','studies')}</small></span></label>`).join('');
+{const h=$('#hyd').cloneNode(true);h.removeAttribute('id');$('#lpaper').innerHTML='<div><h4>After a fire, the same storm hits harder</h4><p>Burned ground sheds water that healthy soil would soak up. Know your route out before the first summer storm.</p></div>';$('#lpaper h4').after(h)}
+$('#ldates').innerHTML=MEETINGS.map(m=>`<div><b>${mo(m[0])}</b><span>${esc(m[1])}<small>${cap(m[2])}</small></span></div>`).join('');
+{const i=PB[0];$('#lslide').innerHTML=`<div><h4>What the hazard maps show</h4>${loc(i)}</div>`}
+const CAP={flood:'Flooding, 25-year storm after a fire',corridor:'Where a creek could shift or widen. Sample zone',debris:'Debris flow, 25-year storm after a fire',erosion:'Erosion, 25-year storm after a fire',risk:'Hazards weighted by what is at risk',layers:'Basins, creeks and boundaries',pins:'Sample projects to do before a fire',river:'One watershed, headwaters to river mouth',sheet:'Sample fact sheet',dates:'Example meeting dates',slide:'Sample slide',notes:'Sample meeting notes',creeks:'The mapped creeks',values:'Placeholder values at risk',peaks:'Upstream, toward the San Juan Mountains',canyons:'Downstream, in red rock country'};
+function lfit(){lg.set(fit(lm,ALL,[.05,.05,.06,.16]))}
+function preview(i){
+  docN=i;const d=DOCS[grpN][1][i],v=d[3],mapped=!/sheet|dates|slide|notes|peaks|canyons/.test(v);
+  $$('#docs .dr').forEach((e,j)=>{e.classList.toggle('on',j===i);e.setAttribute('aria-pressed',j===i)});
+  lm.classList.toggle('no',!mapped);$$('#prev [data-v]').forEach(e=>e.classList.toggle('no',e.dataset.v!==v));
+  if(mapped){paint(lm,HZ[v]||v==='risk'?v:'',25,1);lm.classList.toggle('lines',v==='layers');lm.classList.toggle('ckv',v==='creeks');lm.querySelector('.pts').classList.toggle('hid',v!=='risk'&&v!=='values');lm.querySelector('.pins').classList.toggle('hid',v!=='pins')}
+  $('#lcap').innerHTML=`<b>${esc(d[0])}</b>${CAP[v]}${v!=='corridor'&&(HZ[v]||v==='risk')?'. Example ratings':''}`;
+}
+function shelf(g){grpN=g;$('#docs').innerHTML=DOCS[g][1].map(([t,d,k],i)=>`<button class="dr" data-d="${i}" style="animation-delay:${i*45}ms"><b>${esc(t)}</b><em>${k}</em><span>${esc(d)}</span></button>`).join('');preview(0)}
+$('#ltabs').addEventListener('change',e=>shelf(+e.target.value));
+['pointerover','focusin','click'].forEach(t=>$('#docs').addEventListener(t,e=>{const b=e.target.closest('.dr');if(b&&+b.dataset.d!==docN)preview(+b.dataset.d)}));
+shelf(0);
+const size=()=>{story(step,true);compare();setView();paint(em,S.h,S.st,S.fire,S.area);now=-2;pg.set(fit(pm,ALL,[.05,.05,.06,.05]));tour();lfit();preview(docN)};
+const ro=new ResizeObserver(size);[$('#prev'),sm,$('#mbox'),$('#cmp'),pm.parentNode].forEach(e=>ro.observe(e));
+size();render();rows();onScroll();
 }
 </script>
 </body>
