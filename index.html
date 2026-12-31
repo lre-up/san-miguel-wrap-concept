@@ -141,14 +141,14 @@ button,select{font:inherit;color:inherit}
 .ex2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
 .mapbox{position:relative;height:clamp(420px,calc(100vh - 200px),660px);border-radius:4px;overflow:hidden;color:#231c21}.mapbox .b{cursor:pointer}.mapbox.zoomed .map{cursor:grab;touch-action:none}
 .zoom{position:absolute;top:14px;right:14px;display:grid;background:#fff;border-radius:4px;box-shadow:0 1px 6px #2c232a33}.zoom button{width:44px;height:44px;border:0;background:none;color:#231c21;font-size:21px;cursor:pointer}.zoom button+button{border-top:1px solid #e2dcd9}
-.mapbox .key{position:absolute;left:14px;bottom:14px;width:min(300px,calc(100% - 28px));background:#fff;padding:12px 14px 9px;border-radius:4px;margin:0;box-shadow:0 1px 6px #2c232a33}
+.syk{flex:0 0 100%;display:grid;grid-template-columns:auto auto;justify-content:start;gap:3px 18px;margin-top:9px;padding-top:9px;border-top:1px solid #2c232a26;font-size:14px;line-height:1.35}.syk em{grid-column:1/-1;font-style:normal;font-weight:600;margin-bottom:2px}.syk span{display:flex;gap:8px;align-items:center;white-space:nowrap}.syk svg{width:13px;height:13px;flex:none;fill:currentColor}#syk{display:none}.mapbox .key{position:absolute;left:14px;bottom:14px;width:min(300px,calc(100% - 28px));background:#fff;padding:12px 14px 9px;border-radius:4px;margin:0;box-shadow:0 1px 6px #2c232a33}
 .side .big{font:400 60px/1 var(--serif);letter-spacing:-.02em}.side .big+p{font-size:18px;line-height:1.4;margin-top:8px}.side ol,.side ul{margin-top:20px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;cursor:pointer;min-height:44px;align-items:center;line-height:1.35}.row b{font-weight:600}.row:hover b{color:var(--river)}.side:focus,.side :focus:not(:focus-visible){outline:0}.row small{grid-column:1/-1;font-size:15px;color:var(--mute)}.row .rate{font-size:16px}
 .hz{margin:20px 0;border-bottom:1px solid var(--line)}.hz div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:9px 0}
 .foot{display:flex;gap:6px 28px;flex-wrap:wrap;align-items:center;margin-top:12px}.foot .ex{margin-right:auto}
 .tbl{height:660px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:11px 16px 11px 0;text-align:left;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:var(--bg);font-weight:500;color:var(--mute);z-index:1}
 #types{display:flex;flex-wrap:wrap;gap:0 22px;border:0;margin:0 0 18px;padding:0}#types[hidden]{display:none}#types label{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer}#types input{width:18px;height:18px;accent-color:var(--river);margin:0}#types svg{width:16px;height:16px;fill:var(--ink)}#types legend{float:left;margin-right:22px;line-height:44px;color:var(--mute)}
-@media(max-width:1000px){.ex2{grid-template-columns:minmax(0,1fr);gap:24px}.mapbox{height:460px}}@media(max-width:620px){.mapbox{height:370px}.mapbox .key{width:250px;padding:8px 10px 6px}.ask{font-size:15px;padding:7px 12px 7px 9px}}
+@media(max-width:1000px){.ex2{grid-template-columns:minmax(0,1fr);gap:24px}.mapbox{height:460px}}@media(max-width:620px){.mapbox{height:370px}.mapbox .key{width:250px;padding:8px 10px 6px}.mapbox .syk{display:none}#syk{display:block}#syk .syk{border:0;margin:0;padding:12px 0 0;font-size:15px}#story .syk,#lcap .syk{display:flex;flex-wrap:wrap;gap:2px 13px;margin-top:6px;padding-top:7px;font-size:13px}#story .syk em,#lcap .syk em{display:none}#story .syk span,#lcap .syk span{flex:none;gap:5px}#story .syk svg,#lcap .syk svg{width:11px;height:11px}.ask{font-size:15px;padding:7px 12px 7px 9px}}
 @media(max-width:600px){.tbl thead{display:none}.tbl tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px}.tbl td::before{content:attr(data-l);color:var(--mute)}.tools>*{width:100%}.tools .seg{display:flex}.tools .seg label{flex:1}.tools .seg span{justify-content:center;padding:0 6px}.tools .sel,.tools #place{width:100%}}
 </style>
 <section class="band" id="map"><div class="in">
@@ -163,7 +163,7 @@ button,select{font:inherit;color:inherit}
 <p class="small hint" id="hint" aria-live="polite"></p>
 <fieldset id="types" hidden><legend>Include</legend></fieldset>
 </form>
-<div class="ex2"><div><div class="mapbox" id="mbox"><svg class="map" id="emap" role="group" aria-label="Hazard map of the watershed"></svg><div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">&minus;</button></div><div class="key" id="ekey"></div><div class="ask" id="ask"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l12 7.2-5.3 1.3L8 16z"/></svg><span>Click any area to see its hazards</span></div><i class="ring" id="ring" aria-hidden="true"></i><div class="tip" id="tip"></div></div><div class="tbl" id="tbox" hidden></div></div>
+<div class="ex2"><div><div class="mapbox" id="mbox"><svg class="map" id="emap" role="group" aria-label="Hazard map of the watershed"></svg><div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">&minus;</button></div><div class="key" id="ekey"></div><div class="ask" id="ask"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l12 7.2-5.3 1.3L8 16z"/></svg><span>Click any area to see its hazards</span></div><i class="ring" id="ring" aria-hidden="true"></i><div class="tip" id="tip"></div></div><div id="syk"></div><div class="tbl" id="tbox" hidden></div></div>
 <aside class="side" id="side" tabindex="-1" aria-live="polite"></aside></div>
 <div class="foot"><span class="ex">Example ratings from terrain steepness and river position, not hazard modeling</span><button class="link" id="tv" aria-pressed="false">View as table</button><button class="link" id="copy">Copy data</button><span class="small" id="copied" role="status"></span></div>
 </div></section>
@@ -272,7 +272,9 @@ const say=(i,h,st,fire)=>!has(i,h)?'not mapped':h==='corridor'?'inside the sampl
 const cell=(i,h,st,fire)=>!has(i,h)?'<span style="color:var(--mute)">Not mapped</span>':h==='corridor'?`<span class="rate" style="--c:${CORR}">In sample zone</span>`:rate(lev(val(i,h,st,fire)));
 
 const KEY='<em>Example ratings</em>'+LV.map((l,i)=>`<span><i style="background:${COL[i]}"></i>${l}</span>`).join('');
+const symKey=set=>`<div class="syk"><em>Example values at risk</em>${Object.entries(VT).filter(([k])=>set.has(k)).map(([,[n,d]])=>`<span><svg viewBox="-7 -7 14 14" aria-hidden="true"><path d="${d}"/></svg>${n}</span>`).join('')}</div>`;
 $$('[data-key]').forEach(k=>k.innerHTML=KEY);
+$('[data-s="4"] [data-key]').insertAdjacentHTML('beforeend',symKey(new Set(Object.keys(VT))));
 $('#syms').innerHTML=Object.values(VT).map(([n,d])=>`<span><svg viewBox="-7 -7 14 14" aria-hidden="true"><path d="${d}"/></svg>${n}</span>`).join('');
 const pinSvg=PROJECTS.map((p,i)=>{const b=GEO.basins[PB[i]],same=PROJECTS.slice(0,i).filter(q=>q.b===p.b&&q.when===p.when).length;return`<g class="pin s${p.s}" data-p="${i}" data-o="${same}" data-x="${b.c[0]}" data-y="${b.c[1]}"><circle/><text dy=".36em">${i+1}</text></g>`}).join('');
 function draw(svg,pts,pins){
@@ -389,6 +391,8 @@ function render(){
   em.querySelectorAll('.b').forEach((e,i)=>e.classList.toggle('sel',i===S.sel));
   em.querySelectorAll('.vv').forEach(e=>e.style.display=S.v.has(e.dataset.t)&&(+e.dataset.b2===S.sel||S.show&&(!S.area||GEO.basins[+e.dataset.b2].a===S.area))?'':'none');
   $('#ekey').innerHTML=zone?`<em>Sample zone</em><span class="one"><i style="background:${CORR}"></i>Where a creek could move</span>`:KEY;
+  const seen=new Set([...em.querySelectorAll('.vv')].filter(e=>e.style.display!=='none').map(e=>e.dataset.t)),sy=seen.size?symKey(seen):'';
+  $('#ekey').insertAdjacentHTML('beforeend',sy);$('#syk').innerHTML=sy;
   $('#hint').textContent=HINT[S.h]+(zone?'':` A ${S.st}-year storm has about a 1 in ${S.st} chance in any year.`+(S.fire?' Assumes the whole watershed burned severely.':''));
   ['#storm','#conds'].forEach(q=>{$(q).parentNode.classList.toggle('dis',zone);$$(q+' input').forEach(e=>e.disabled=zone)});$('#play').disabled=zone;$('#play').classList.toggle('dis',zone);
   const L=list(),hi=zone?L:L.filter(o=>lev(o.v)>1),side=$('#side');
@@ -520,8 +524,8 @@ function preview(i){
   docN=i;const d=DOCS[grpN][1][i],v=d[3],mapped=!/sheet|dates|slide|notes|peaks|canyons/.test(v);
   $$('#docs .dr').forEach((e,j)=>{e.classList.toggle('on',j===i);e.setAttribute('aria-pressed',j===i)});
   lm.classList.toggle('no',!mapped);$$('#prev [data-v]').forEach(e=>e.classList.toggle('no',e.dataset.v!==v));
-  if(mapped){paint(lm,HZ[v]||v==='risk'?v:'',25,1);lm.classList.toggle('lines',v==='layers');lm.classList.toggle('ckv',v==='creeks');lm.querySelector('.pts').classList.toggle('hid',v!=='risk'&&v!=='values');lm.querySelector('.pins').classList.toggle('hid',v!=='pins')}
-  $('#lcap').innerHTML=`<b>${esc(d[0])}</b>${CAP[v]}${v!=='corridor'&&(HZ[v]||v==='risk')?'. Example ratings':''}`;
+  if(mapped){paint(lm,HZ[v]||v==='risk'?v:'',25,1);lm.classList.toggle('lines',v==='layers');lm.classList.toggle('ckv',v==='creeks');lm.querySelector('.pts').classList.toggle('hid',v!=='values');lm.querySelector('.pins').classList.toggle('hid',v!=='pins')}
+  $('#lcap').innerHTML=`<b>${esc(d[0])}</b>${CAP[v]}${v!=='corridor'&&(HZ[v]||v==='risk')?'. Example ratings':''}${v==='values'?symKey(new Set(Object.keys(VT))):''}`;
 }
 function shelf(g){grpN=g;$('#docs').innerHTML=DOCS[g][1].map(([t,d,k],i)=>`<button class="dr" data-d="${i}" style="animation-delay:${i*45}ms"><b>${esc(t)}</b><em>${k}</em><span>${esc(d)}</span></button>`).join('');preview(0)}
 $('#ltabs').addEventListener('change',e=>shelf(+e.target.value));
